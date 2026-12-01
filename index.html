@@ -47,9 +47,10 @@
     <section class="section tours" id="tours">
       <div class="section-head"><p class="eyebrow dark" data-copy="toursKicker">Choose your day</p><h2 data-copy="toursTitle">Choose your route.</h2></div>
       <!-- Bókun is the catalogue source of truth: products are managed in Product List 115653. -->
-      <p class="bokun-product-list-hint" data-copy="productListHint">Select an experience to see dates and book securely.</p>
+      <p class="bokun-product-list-hint" data-copy="productListHint">Choose a tour to see current dates, available places and prices directly from Bókun.</p>
       <div class="bokunWidget bokun-product-list" data-src="https://widgets.bokun.io/online-sales/0ad24c27-4662-4b4a-84b5-529459e1edd9/product-list/115653"></div>
       <script>(function(){var w=document.querySelector(".bokun-product-list");var language=(document.documentElement.lang||"en").slice(0,2).toLowerCase();if(!["en","pt","es"].includes(language))language="en";w.dataset.src+="?lang="+encodeURIComponent(language);})();</script>
+      <p class="bokun-fallback"><a data-live-calendar data-copy="liveCalendar" href="https://widgets.bokun.io/online-sales/0ad24c27-4662-4b4a-84b5-529459e1edd9/product-list/115653" target="_blank" rel="noopener noreferrer">Open the live booking calendar</a> ↗</p>
       <noscript><p><a href="https://widgets.bokun.io/online-sales/0ad24c27-4662-4b4a-84b5-529459e1edd9/product-list/115653">Enable JavaScript to see tours and book online.</a></p><p>Tour details: <a href="/experiences/sintra-coast/">Small-group tour</a> · <a href="/experiences/private-sintra/">Private tour</a> · <a href="/experiences/sintra-walk/">Sintra walking tour</a>.</p></noscript>
     </section>
 
@@ -60,6 +61,8 @@
 
     <section class="section reviews" id="reviews">
       <div class="section-head"><p class="eyebrow" data-copy="reviewsKicker">Guest notes</p><h2 data-copy="reviewsTitle">What travellers remember.</h2></div>
+      <!-- Company-wide Tripadvisor profile: 53 reviews, 5.0/5, checked 2026-12-01. -->
+      <p style="font-size:16px;margin:0 0 24px"><a data-copy="rating" href="https://www.tripadvisor.co.uk/Attraction_Review-g189158-d28016472-Reviews-About_Culture_Things-Lisbon_Lisbon_District_Central_Portugal.html" target="_blank" rel="noopener noreferrer">5.0/5 · 53 Tripadvisor reviews (1 Dec 2026)</a></p>
       <div class="review-grid"><blockquote><p>“Friendly, knowledgeable and made everything feel relaxed and personal.”</p><footer>Jose M. · TripAdvisor</footer></blockquote><blockquote><p>“Rita made the entire day incredibly comfortable and enjoyable for our family.”</p><footer>Kristina P. · TripAdvisor</footer></blockquote><blockquote><p>“It was the highlight of our trip. Passionate, flexible and full of local knowledge.”</p><footer>TripAdvisor guest</footer></blockquote></div>
       <div class="review-links"><a href="https://www.tripadvisor.co.uk/Attraction_Review-g189158-d28016472-Reviews-About_Culture_Things-Lisbon_Lisbon_District_Central_Portugal.html" target="_blank" rel="noopener">Read all TripAdvisor reviews ↗</a><a href="https://www.google.com/maps/search/?api=1&query=About%20Culture%20Things%20Portugal" target="_blank" rel="noopener">View About Culture Things on Google ↗</a></div>
     </section>
@@ -75,7 +78,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"About Culture Things","url":"https://aboutculturethings.com/","logo":"https://aboutculturethings.com/favicon.png","description":"Locally guided tours and experiences in Sintra, Cascais and Portugal."}</script>
 
   <script src="/web/analytics.js?v=3"></script>
-  <script src="/web/app.js?v=21"></script>
+  <script src="/web/app.js?v=22"></script>
   <script src="/web/mobile.js?v=7"></script>
 </body>
 </html>

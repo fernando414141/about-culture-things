@@ -25,7 +25,7 @@ test('tour detail pages use the current shared CSS and JavaScript assets',()=>{
  for(const slug of ['sintra-coast','private-sintra','sintra-walk']){
   const html=read('experiences/'+slug+'/index.html');
   assert.ok(html.includes('web/refined.css?v=11'),slug);
-  assert.ok(html.includes('web/app.js?v=21'),slug);
+  assert.ok(html.includes('web/app.js?v=22'),slug);
  }
 });
 
@@ -92,4 +92,19 @@ test('homepage retains targeted SEO title and analytics intent tracking',()=>{
  assert.ok(app.includes('SEO_HOME[lang()].title'));
  assert.ok(analytics.includes('booking_cta_click'));
  assert.ok(analytics.includes('contact_click'));
+});
+
+
+test('current company review snapshot is visible and dated in all three languages',()=>{
+ const html=read('index.html'),app=read('web/app.js');
+ assert.match(html,/data-copy="rating"[^>]*>5\.0\/5 · 53 Tripadvisor reviews \(1 Dec 2026\)/);
+ for(const value of ['53 Tripadvisor reviews','53 avaliações no Tripadvisor','53 opiniones de Tripadvisor'])assert.ok(app.includes(value));
+ assert.doesNotMatch(app,/40 (Tripadvisor reviews|avaliações no Tripadvisor|opiniones de Tripadvisor)/);
+});
+test('live booking fallback uses the same Bókun channel and catalogue',()=>{
+ const html=read('index.html'),app=read('web/app.js');
+ const widget=html.match(/class="bokunWidget bokun-product-list" data-src="([^"]+)"/);
+ const link=html.match(/data-live-calendar data-copy="liveCalendar" href="([^"]+)"/);
+ assert.ok(widget&&link);assert.equal(link[1],widget[1]);
+ assert.ok(app.includes("url.searchParams.set('lang',lang())"));
 });

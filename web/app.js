@@ -144,14 +144,15 @@ const COPY={
     "heroTitle": "Explore Sintra & the Atlantic coast.",
     "heroText": "Discover Sintra, Cabo da Roca and Cascais in a small-group or private tour. Or explore Sintra’s history and pastries on foot.",
     "explore": "Choose your tour",
-    "rating": "5.0 from 40 Tripadvisor reviews",
+    "rating": "5.0/5 · 53 Tripadvisor reviews (1 Dec 2026)",
+    "liveCalendar": "Open the live booking calendar",
     "heroFacts": "Small groups · Local guides · EN / ES / PT",
     "trust1": "Local guide",
     "trust2": "2–6 travellers per booking",
     "trust3": "Free cancellation up to 48 hours",
     "toursKicker": "Choose your day",
     "toursTitle": "Sintra, your way.",
-    "productListHint": "Book direct: select an experience to check dates and reserve.",
+    "productListHint": "Choose a tour to see current dates, available places and prices directly from Bókun.",
     "toursText": "Shared and private tours: 2–6 guests. Walking tour: 1–10. Check live prices in Bókun; private bookings are priced per group.",
     "whyKicker": "Why book with us",
     "whyTitle": "A local day, without the logistics.",
@@ -298,14 +299,15 @@ const COPY={
     "heroTitle": "Descubra Sintra e a costa atlântica.",
     "heroText": "Conheça Sintra, Cabo da Roca e Cascais num passeio em grupo reduzido ou privado. Ou descubra a história e a doçaria de Sintra a pé.",
     "explore": "Escolher tour",
-    "rating": "5,0 em 40 avaliações no Tripadvisor",
+    "rating": "5,0/5 · 53 avaliações no Tripadvisor (1 dez. 2026)",
+    "liveCalendar": "Abrir o calendário de reservas atualizado",
     "heroFacts": "Grupos reduzidos · Guias locais · PT / EN / ES",
     "trust1": "Guia local",
     "trust2": "2–6 viajantes por reserva",
     "trust3": "Cancelamento gratuito até 48 horas",
     "toursKicker": "Escolha o seu dia",
     "toursTitle": "Sintra, à sua maneira.",
-    "productListHint": "Reserve diretamente: escolha uma experiência, consulte as datas e reserve.",
+    "productListHint": "Escolha um tour para consultar as datas, lugares disponíveis e preços diretamente no Bókun.",
     "toursText": "Partilhado e privado: 2–6 pessoas. A pé: 1–10. Consulte os preços no Bókun; o passeio privado tem preço por grupo.",
     "whyKicker": "Porquê reservar connosco",
     "whyTitle": "Um dia local, sem complicações.",
@@ -452,14 +454,15 @@ const COPY={
     "heroTitle": "Descubre Sintra y la costa atlántica.",
     "heroText": "Conoce Sintra, Cabo da Roca y Cascais en un tour de grupo reducido o privado. O descubre la historia y los dulces de Sintra a pie.",
     "explore": "Elegir tour",
-    "rating": "5,0 en 40 opiniones de Tripadvisor",
+    "rating": "5,0/5 · 53 opiniones de Tripadvisor (1 dic. 2026)",
+    "liveCalendar": "Abrir el calendario de reservas actualizado",
     "heroFacts": "Grupos reducidos · Guías locales · ES / EN / PT",
     "trust1": "Guía local",
     "trust2": "2–6 viajeros por reserva",
     "trust3": "Cancelación gratuita hasta 48 horas",
     "toursKicker": "Elige tu día",
     "toursTitle": "Sintra, a tu manera.",
-    "productListHint": "Reserva directamente: elige una experiencia, consulta las fechas y reserva.",
+    "productListHint": "Elige un tour para consultar las fechas, plazas disponibles y precios directamente en Bókun.",
     "toursText": "Compartido y privado: 2–6 personas. A pie: 1–10. Consulta los precios en Bókun; el tour privado tiene precio por grupo.",
     "whyKicker": "Por qué reservar con nosotros",
     "whyTitle": "Un día local, sin complicaciones.",
@@ -612,7 +615,7 @@ const TOUR_DECISIONS={
    shared:"Monument admissions, including Pena Palace tickets, and meals are not included. Meet at the confirmed Lisbon meeting point.",
    walk:"Pastry tastings are included. Admission to monument interiors and transport to Sintra are not included."
   },
-  bookHint:"Check the live calendar for the final total, availability and group size.",
+  bookHint:"The live Bókun calendar shows current dates, available places and the final total.",
   reviews:"See independent reviews"
  },
  es:{
@@ -626,7 +629,7 @@ const TOUR_DECISIONS={
    shared:"No incluye entradas a monumentos, incluido el Palacio da Pena, ni comidas. El punto de encuentro en Lisboa se confirma con la reserva.",
    walk:"Las degustaciones están incluidas. Las entradas a monumentos y el transporte hasta Sintra no están incluidos."
   },
-  bookHint:"Comprueba el precio final, la disponibilidad y el tamaño del grupo en el calendario.",
+  bookHint:"El calendario de Bókun muestra las fechas, plazas disponibles y el precio final.",
   reviews:"Ver opiniones independientes"
  },
  pt:{
@@ -640,7 +643,7 @@ const TOUR_DECISIONS={
    shared:"Não estão incluídos bilhetes para monumentos, incluindo o Palácio da Pena, nem refeições. O ponto de encontro em Lisboa é confirmado na reserva.",
    walk:"As provas de doçaria estão incluídas. Os bilhetes para monumentos e o transporte até Sintra não estão incluídos."
   },
-  bookHint:"Confirme o preço final, a disponibilidade e o número de participantes no calendário.",
+  bookHint:"O calendário do Bókun mostra as datas, lugares disponíveis e o preço final.",
   reviews:"Ver avaliações independentes"
  }
 };
@@ -651,7 +654,7 @@ function decisionBlock(t){
    <h3>${esc(copy.heading)}</h3>
    <ul>${copy[t.id].map(item=>`<li>${esc(item)}</li>`).join('')}</ul>
    <p class="tour-expectation">${esc(copy.notices[t.id])}</p>
-   <a href="${TRIPADVISOR_REVIEWS}" target="_blank" rel="noopener noreferrer">${esc(copy.reviews)} ↗</a>
+   <a href="${TRIPADVISOR_REVIEWS}" target="_blank" rel="noopener noreferrer">${esc(c().rating)} ↗</a>
   </section>`;
 }
 
@@ -666,7 +669,6 @@ const languageSelect=document.getElementById('language');
 const currencySelect=document.getElementById('currency');
 let currency=['EUR','USD'].includes(localStorage.getItem('act-currency'))?localStorage.getItem('act-currency'):'EUR';
 let exchange={rate:1.1215,date:'2026-10-20'};
-let availability={blocked:new Set(),minDate:''};
 
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const lang=()=>LANGS.includes(languageSelect?.value)?languageSelect.value:'en';
@@ -704,7 +706,7 @@ async function openTour(id){const t=TOURS.find(item=>item.id===id);if(!t)return;
   </div></div><div class="dialog-body"><section class="tour-detail"><p class="eyebrow dark">${t.hours} ${esc(x.hours)} · ${t.minGuests}–${t.maxGuests} ${esc(x.limit)}</p><${document.body.dataset.tour?'h1':'h2'} id="tour-title" tabindex="-1">${esc(title)}</${document.body.dataset.tour?'h1':'h2'}><p>${esc(tourText(t,'summary'))}</p><p class="tour-keyline tour-keyline-detail">${esc(x.cardHighlights[TOURS.indexOf(t)])}</p><div class="mobile-book-jump"><span class="price" data-price-tour="${t.id}">${priceBlock(t)}</span><button class="button" type="button" data-jump-booking>${esc(x.book)}</button></div><h3>${esc(x.routeLabel)}</h3><ol class="route">${route.map(item=>`<li>${esc(item)}</li>`).join('')}</ol>${decisionBlock(t)}<div class="booking-inclusions"><div><h3>${esc(x.included)}</h3><p>${esc(x.includedTour[TOURS.indexOf(t)])}</p></div><div><h3>${esc(x.excluded)}</h3><p>${esc(({en:t.id==='walk'?'Monument tickets and other meals.':'Monument tickets and meals.',pt:t.id==='walk'?'Bilhetes de monumentos e outras refeições.':'Bilhetes de monumentos e refeições.',es:t.id==='walk'?'Entradas a monumentos y otras comidas.':'Entradas a monumentos y comidas.'})[lang()])}</p></div></div><p class="cancellation-note"><a href="/cancellation/?lang=${lang()}" target="_blank" rel="noopener">${esc(({en:"Cancellation terms",pt:"Condições de cancelamento",es:"Condiciones de cancelación"})[lang()])} ↗</a></p></section><aside id="booking" class="quick-booking bokun-booking"><h3>${esc(x.bookTour)}</h3><p>${esc(TOUR_DECISIONS[lang()].bookHint)}</p><div class="bokunWidget" data-src="${localizedBokunUrl(t.id)}"></div><noscript>Please enable JavaScript to book.</noscript><p class="bokun-fallback"><a href="${localizedBokunUrl(t.id)}" target="_blank" rel="noopener noreferrer">${esc(({en:"Open booking in new tab",es:"Abrir reserva en otra pestaña",pt:"Abrir reserva noutra janela"})[lang()])} ↗</a></p></aside></div>`;dialog.querySelector('.dialog-close').setAttribute('aria-label',x.close);dialog.scrollTop=0;if(!dialog.open)dialog.showModal();if(!document.body.dataset.tour)document.body.classList.add('dialog-open');window.ACT_ANALYTICS?.track('view_item',{items:[{item_id:t.id,item_name:title}]});if(!document.body.dataset.tour)requestAnimationFrame(()=>dialog.querySelector('#tour-title')?.focus({preventScroll:true}));}
 
 function setText(selector,value){const node=document.querySelector(selector);if(node)node.textContent=value;}
-function applyCopy(){const x=c();localStorage.setItem('act-lang',lang());document.querySelector('.product-heading')?.remove();document.querySelector('.header nav')?.setAttribute('aria-label',x.navLabel);document.documentElement.lang=lang()==='pt'?'pt-PT':lang();const currentTour=document.body.dataset.tour?TOURS.find(t=>t.id===document.body.dataset.tour):null;document.title=currentTour?tourText(currentTour,'title')+' | About Culture Things':SEO_HOME[lang()].title;const description=currentTour?(lang()==='en'?document.querySelector('meta[name="description"]')?.content:tourText(currentTour,'summary')):SEO_HOME[lang()].description;document.querySelector('meta[name="description"]')?.setAttribute('content',description);document.querySelector('meta[property="og:description"]')?.setAttribute('content',description);document.querySelector('meta[property="og:title"]')?.setAttribute('content',document.title);document.querySelectorAll('[data-copy]').forEach(node=>{if(x[node.dataset.copy])node.textContent=x[node.dataset.copy];});setText('.skip',({en:'Skip to content',es:'Saltar al contenido',pt:'Saltar para o conteúdo',})[lang()]);setText('.direct-benefit strong',x.directTitle);setText('.direct-benefit span',x.directText);setText('.direct-benefit a',x.directCta+' →');document.querySelector('.booking-flow')?.setAttribute('aria-label',x.flowLabel);document.querySelectorAll('.booking-flow>div').forEach((node,i)=>{const pair=x.flow[i];if(pair){node.querySelector('strong').textContent=pair[0];node.querySelector('span').lastChild.textContent=pair[1];}});document.querySelector('.credential-strip')?.setAttribute('aria-label',x.directTitle);const credentialLinks=document.querySelectorAll('.credential-strip a');if(credentialLinks[1])credentialLinks[1].setAttribute('aria-label',x.google);const reviews=document.querySelector('.review-grid');if(reviews)reviews.innerHTML=x.reviews.map(([quote,by])=>`<blockquote><p>“${esc(quote)}”</p><footer>${esc(by)}</footer></blockquote>`).join('');const reviewLinks=document.querySelectorAll('.review-links a');if(reviewLinks[0])reviewLinks[0].textContent=x.tripadvisor+' ↗';if(reviewLinks[1])reviewLinks[1].textContent=x.google+' ↗';const faq=document.getElementById('faq-list');if(faq)faq.innerHTML=x.faq.map(([question,answer])=>`<details><summary>${esc(question)}<span aria-hidden="true">+</span></summary><p>${esc(answer)}</p></details>`).join('');const footerLinks=document.querySelectorAll('body>footer a');const mobileCta=document.querySelector('.mobile-cta');if(mobileCta)mobileCta.textContent=x.book;languageSelect.setAttribute('aria-label',x.languageLabel);currencySelect?.setAttribute('aria-label',x.currencyLabel);const whatsapp=document.querySelector('.whatsapp-float');if(whatsapp)whatsapp.setAttribute('aria-label',x.whatsapp);document.querySelectorAll('a[href^="/terms/"],a[href^="/cancellation/"],a[href^="/privacy/"]').forEach(a=>{const i=['terms','cancellation','privacy'].indexOf(a.pathname.split('/')[1]);a.textContent=x.legal[i];a.search='?lang='+lang()});document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>a.href='https://wa.me/351968510019?text='+encodeURIComponent(x.whatsappMessage));document.querySelectorAll('a[href^="/#"],a[href^="/?lang="],a.brand[href="/"]').forEach(a=>{const original=a.getAttribute('href');const hash=original.includes('#')?'#'+original.split('#')[1]:'';a.href='/?lang='+lang()+hash;});document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.textContent=({en:'Email',es:'Correo electrónico',pt:'Email'})[lang()];});const help=document.getElementById('rita-help');help.innerHTML=`<h2>${esc(x.help)}</h2><a href="https://wa.me/351968510019?text=${encodeURIComponent(x.whatsappMessage)}" target="_blank" rel="noopener">WhatsApp ↗</a><a href="tel:+351968510019">${esc(x.call)}</a>`;refreshPrices();window.ACT_MOBILE_COPY={navTours:x.navTours,navWhy:x.navWhy,navReviews:x.navReviews,book:x.book,language:x.languageLabel,currency:x.currencyLabel,open:x.menuOpen,close:x.menuClose};dispatchEvent(new CustomEvent('act:language-changed',{detail:window.ACT_MOBILE_COPY}));}
+function applyCopy(){const x=c();localStorage.setItem('act-lang',lang());document.querySelector('.product-heading')?.remove();document.querySelector('.header nav')?.setAttribute('aria-label',x.navLabel);document.documentElement.lang=lang()==='pt'?'pt-PT':lang();const currentTour=document.body.dataset.tour?TOURS.find(t=>t.id===document.body.dataset.tour):null;document.title=currentTour?tourText(currentTour,'title')+' | About Culture Things':SEO_HOME[lang()].title;const description=currentTour?(lang()==='en'?document.querySelector('meta[name="description"]')?.content:tourText(currentTour,'summary')):SEO_HOME[lang()].description;document.querySelector('meta[name="description"]')?.setAttribute('content',description);document.querySelector('meta[property="og:description"]')?.setAttribute('content',description);document.querySelector('meta[property="og:title"]')?.setAttribute('content',document.title);document.querySelectorAll('[data-copy]').forEach(node=>{if(x[node.dataset.copy])node.textContent=x[node.dataset.copy];});setText('.skip',({en:'Skip to content',es:'Saltar al contenido',pt:'Saltar para o conteúdo',})[lang()]);setText('.direct-benefit strong',x.directTitle);setText('.direct-benefit span',x.directText);setText('.direct-benefit a',x.directCta+' →');document.querySelector('.booking-flow')?.setAttribute('aria-label',x.flowLabel);document.querySelectorAll('.booking-flow>div').forEach((node,i)=>{const pair=x.flow[i];if(pair){node.querySelector('strong').textContent=pair[0];node.querySelector('span').lastChild.textContent=pair[1];}});document.querySelector('.credential-strip')?.setAttribute('aria-label',x.directTitle);const credentialLinks=document.querySelectorAll('.credential-strip a');if(credentialLinks[1])credentialLinks[1].setAttribute('aria-label',x.google);const reviews=document.querySelector('.review-grid');if(reviews)reviews.innerHTML=x.reviews.map(([quote,by])=>`<blockquote><p>“${esc(quote)}”</p><footer>${esc(by)}</footer></blockquote>`).join('');const calendarLink=document.querySelector('[data-live-calendar]');if(calendarLink){const url=new URL(calendarLink.href);url.searchParams.set('lang',lang());calendarLink.href=url.href;}const reviewLinks=document.querySelectorAll('.review-links a');if(reviewLinks[0])reviewLinks[0].textContent=x.tripadvisor+' ↗';if(reviewLinks[1])reviewLinks[1].textContent=x.google+' ↗';const faq=document.getElementById('faq-list');if(faq)faq.innerHTML=x.faq.map(([question,answer])=>`<details><summary>${esc(question)}<span aria-hidden="true">+</span></summary><p>${esc(answer)}</p></details>`).join('');const footerLinks=document.querySelectorAll('body>footer a');const mobileCta=document.querySelector('.mobile-cta');if(mobileCta)mobileCta.textContent=x.book;languageSelect.setAttribute('aria-label',x.languageLabel);currencySelect?.setAttribute('aria-label',x.currencyLabel);const whatsapp=document.querySelector('.whatsapp-float');if(whatsapp)whatsapp.setAttribute('aria-label',x.whatsapp);document.querySelectorAll('a[href^="/terms/"],a[href^="/cancellation/"],a[href^="/privacy/"]').forEach(a=>{const i=['terms','cancellation','privacy'].indexOf(a.pathname.split('/')[1]);a.textContent=x.legal[i];a.search='?lang='+lang()});document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>a.href='https://wa.me/351968510019?text='+encodeURIComponent(x.whatsappMessage));document.querySelectorAll('a[href^="/#"],a[href^="/?lang="],a.brand[href="/"]').forEach(a=>{const original=a.getAttribute('href');const hash=original.includes('#')?'#'+original.split('#')[1]:'';a.href='/?lang='+lang()+hash;});document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.textContent=({en:'Email',es:'Correo electrónico',pt:'Email'})[lang()];});const help=document.getElementById('rita-help');help.innerHTML=`<h2>${esc(x.help)}</h2><a href="https://wa.me/351968510019?text=${encodeURIComponent(x.whatsappMessage)}" target="_blank" rel="noopener">WhatsApp ↗</a><a href="tel:+351968510019">${esc(x.call)}</a>`;refreshPrices();window.ACT_MOBILE_COPY={navTours:x.navTours,navWhy:x.navWhy,navReviews:x.navReviews,book:x.book,language:x.languageLabel,currency:x.currencyLabel,open:x.menuOpen,close:x.menuClose};dispatchEvent(new CustomEvent('act:language-changed',{detail:window.ACT_MOBILE_COPY}));}
 
 document.addEventListener('click',event=>{
  const opener=event.target.closest('[data-open-tour]');
