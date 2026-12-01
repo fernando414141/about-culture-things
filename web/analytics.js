@@ -1,9 +1,12 @@
-// Consent-first Google Analytics 4 (basic Consent Mode v2).
+// Consent-first Google Analytics 4 and Meta Pixel (independent opt-in).
 // Analytics is never downloaded before the visitor opts in.
 (function () {
   'use strict';
   var MEASUREMENT_ID = 'G-KKWYQK2LQM';
   var CONSENT_KEY = 'act-analytics-consent-v1';
+  var MARKETING_KEY = 'act-marketing-consent-v1';
+  var META_ID = '1108476268680684';
+  var metaLoaded = false;
   var loaded = false;
   var pendingPurchase = null;
   var banner = null;
@@ -12,6 +15,37 @@
     pt: {title:'Cookies de análise',text:'Com a sua autorização, usamos o Google Analytics para compreender as visitas e reservas. A análise opcional fica desativada até aceitar.',accept:'Aceitar análise',reject:'Rejeitar análise',settings:'Definições de cookies',privacy:'Política de privacidade'},
     es: {title:'Cookies de análisis',text:'Con tu permiso, usamos Google Analytics para comprender las visitas y reservas. El análisis opcional permanece desactivado hasta que aceptes.',accept:'Aceptar análisis',reject:'Rechazar análisis',settings:'Configurar cookies',privacy:'Política de privacidad'}
   };
+  var marketingCopy = {
+    en:{title:'Cookie preferences',text:'Choose whether to allow Google Analytics (website usage) and Meta Pixel (advertising and booking measurement). Both are optional. Rejecting does not affect booking.',analytics:'Analytics (Google)',marketing:'Marketing (Meta)',accept:'Accept all',reject:'Reject all',save:'Save preferences'},
+    pt:{title:'Preferências de cookies',text:'Escolha se autoriza o Google Analytics (utilização do site) e o Meta Pixel (medição de publicidade e reservas). Ambos são opcionais. Recusar não afeta as reservas.',analytics:'Análise (Google)',marketing:'Marketing (Meta)',accept:'Aceitar tudo',reject:'Rejeitar tudo',save:'Guardar preferências'},
+    es:{title:'Preferencias de cookies',text:'Elige si autorizas Google Analytics (uso de la web) y Meta Pixel (medición de publicidad y reservas). Ambos son opcionales. Rechazar no afecta a las reservas.',analytics:'Análisis (Google)',marketing:'Marketing (Meta)',accept:'Aceptar todo',reject:'Rechazar todo',save:'Guardar preferencias'}
+  };
+  function marketingChoice() {
+    try { return localStorage.getItem(MARKETING_KEY); } catch (_) { return null; }
+  }
+  function startMeta() {
+    if (metaLoaded || marketingChoice() !== 'accepted') return;
+    // Keep advertising tags off confirmation, administration and test URLs.
+    if (!(location.pathname === '/' || /^\/experiences\/[^/]+\/?$/.test(location.pathname))) return;
+    if (location.search && /[?&](ref|session_id|email|token|sessionId)=/i.test(location.search)) return;
+    if (window.fbq) return; // Avoid reinitialising an existing pixel.
+    metaLoaded = true;
+    var fbq = window.fbq = function () {
+      if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+      else fbq.queue.push(arguments);
+    };
+    window._fbq = window._fbq || fbq;
+    fbq.push = fbq; fbq.loaded = true; fbq.version = '2.0'; fbq.queue = [];
+    fbq('consent', 'grant');
+    fbq('init', META_ID);
+    fbq('set', 'autoConfig', false, META_ID);
+    fbq('track', 'PageView');
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(tag);
+    // Bókun owns events within its booking widget. Never infer Purchase from a click.
+  }
   function getChoice() {
     try { return localStorage.getItem(CONSENT_KEY); } catch (_) { return null; }
   }
@@ -48,7 +82,7 @@
     window.gtag('event', name, params || {});
   }
   function flushPurchase() {
-    if (!pendingPurchase || getChoice() !== 'accepted') return;
+    if (!loaded || !pendingPurchase || getChoice() !== 'accepted') return;
     var sale = pendingPurchase;
     pendingPurchase = null;
     // Prevent refreshes/repeated payment-status checks from duplicating a purchase.
@@ -70,24 +104,35 @@
   function closeBanner() {
     if (banner) { banner.remove(); banner = null; }
   }
-  function choose(choice) {
+  function choose(analyticsChoice, metaChoice) {
     var previouslyAccepted = getChoice() === 'accepted';
-    try { localStorage.setItem(CONSENT_KEY, choice); } catch (_) { return; }
+    var previouslyMarketing = marketingChoice() === 'accepted';
+    try {
+      localStorage.setItem(CONSENT_KEY, analyticsChoice);
+      localStorage.setItem(MARKETING_KEY, metaChoice);
+    } catch (_) { return; }
     closeBanner();
-    if (choice === 'accepted') {
-      startAnalytics();
+    if (analyticsChoice !== 'accepted') {
+      window.gtag('consent', 'update', {
+        analytics_storage:'denied', ad_storage:'denied',
+        ad_user_data:'denied', ad_personalization:'denied'
+      });
+    }
+    if (previouslyMarketing && metaChoice !== 'accepted' && metaLoaded && window.fbq) {
+      window.fbq('consent', 'revoke');
+    }
+    if ((previouslyAccepted && analyticsChoice !== 'accepted') ||
+        (previouslyMarketing && metaChoice !== 'accepted')) {
+      // Unload optional scripts after consent is withdrawn.
+      location.reload();
       return;
     }
-    window.gtag('consent', 'update', {
-      analytics_storage:'denied', ad_storage:'denied',
-      ad_user_data:'denied', ad_personalization:'denied'
-    });
-    // Remove a previously loaded tag from this page without sending more data.
-    if (previouslyAccepted) location.reload();
+    startAnalytics();
+    startMeta();
   }
   function showBanner() {
     closeBanner();
-    var t = locales[language()];
+    var t = Object.assign({}, locales[language()], marketingCopy[language()]);
     banner = document.createElement('section');
     banner.className = 'act-cookie-banner';
     banner.setAttribute('role','region');
@@ -97,13 +142,25 @@
     var heading = document.createElement('h2'); heading.textContent = t.title;
     var paragraph = document.createElement('p'); paragraph.textContent = t.text;
     var privacy = document.createElement('a'); privacy.href='/privacy/?lang='+language(); privacy.textContent=t.privacy;
-    body.append(heading,paragraph,privacy);
+    var choices = document.createElement('div');
+    choices.className = 'act-cookie-choices';
+    function option(label, checked) {
+      var wrapper = document.createElement('label');
+      var input = document.createElement('input'); input.type='checkbox'; input.checked=checked;
+      wrapper.append(input, document.createTextNode(label)); choices.appendChild(wrapper);
+      return input;
+    }
+    var analytics = option(t.analytics, getChoice() === 'accepted');
+    var marketing = option(t.marketing, marketingChoice() === 'accepted');
+    body.append(heading,paragraph,choices,privacy);
     var actions = document.createElement('div'); actions.className='act-cookie-actions';
     var reject = document.createElement('button');reject.type='button';reject.className='act-cookie-reject';reject.textContent=t.reject;
     var accept = document.createElement('button');accept.type='button';accept.className='act-cookie-accept';accept.textContent=t.accept;
-    reject.addEventListener('click',function(){choose('rejected');});
-    accept.addEventListener('click',function(){choose('accepted');});
-    actions.append(reject,accept);
+    var save = document.createElement('button');save.type='button';save.className='act-cookie-reject';save.textContent=t.save;
+    reject.addEventListener('click',function(){choose('rejected','rejected');});
+    accept.addEventListener('click',function(){choose('accepted','accepted');});
+    save.addEventListener('click',function(){choose(analytics.checked?'accepted':'rejected',marketing.checked?'accepted':'rejected');});
+    actions.append(reject,accept,save);
     banner.append(body,actions);
     document.body.appendChild(banner);
   }
@@ -135,5 +192,6 @@
   });
   addSettingsLink();
   if (getChoice() === 'accepted') startAnalytics();
-  else if (getChoice() !== 'rejected') showBanner();
+  startMeta();
+  if (getChoice() === null || marketingChoice() === null) showBanner();
 })();
