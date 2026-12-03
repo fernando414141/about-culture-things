@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aboutculturethings.com/</loc><lastmod>2026-10-28</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://aboutculturethings.com/privacy/</loc><lastmod>2026-10-28</lastmod><priority>0.3</priority></url>
-  <url><loc>https://aboutculturethings.com/terms/</loc><lastmod>2026-10-28</lastmod><priority>0.3</priority></url>
-  <url><loc>https://aboutculturethings.com/cancellation/</loc><lastmod>2026-10-28</lastmod><priority>0.3</priority></url>
-  <url><loc>https://aboutculturethings.com/experiences/sintra-coast/</loc><lastmod>2026-10-28</lastmod></url>
-  <url><loc>https://aboutculturethings.com/experiences/private-sintra/</loc><lastmod>2026-10-28</lastmod></url>
-  <url><loc>https://aboutculturethings.com/experiences/sintra-walk/</loc><lastmod>2026-10-28</lastmod></url>
+  <url><loc>https://aboutculturethings.com/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://aboutculturethings.com/experiences/sintra-coast/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://aboutculturethings.com/experiences/private-sintra/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://aboutculturethings.com/experiences/sintra-walk/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://aboutculturethings.com/es/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://aboutculturethings.com/es/experiences/sintra-coast/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://aboutculturethings.com/es/experiences/private-sintra/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://aboutculturethings.com/es/experiences/sintra-walk/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://aboutculturethings.com/pt/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://aboutculturethings.com/pt/experiences/sintra-coast/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://aboutculturethings.com/pt/experiences/private-sintra/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://aboutculturethings.com/pt/experiences/sintra-walk/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://aboutculturethings.com/privacy/</loc><lastmod>2026-10-28</lastmod></url>
+  <url><loc>https://aboutculturethings.com/terms/</loc><lastmod>2026-10-28</lastmod></url>
+  <url><loc>https://aboutculturethings.com/cancellation/</loc><lastmod>2026-10-28</lastmod></url>
 </urlset>

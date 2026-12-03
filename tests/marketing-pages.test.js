@@ -25,7 +25,7 @@ test('tour detail pages use the current shared CSS and JavaScript assets',()=>{
  for(const slug of ['sintra-coast','private-sintra','sintra-walk']){
   const html=read('experiences/'+slug+'/index.html');
   assert.ok(html.includes('web/refined.css?v=11'),slug);
-  assert.ok(html.includes('web/app.js?v=22'),slug);
+  assert.ok(html.includes('web/app.js?v=23'),slug);
  }
 });
 
@@ -108,3 +108,16 @@ test('live booking fallback uses the same Bókun channel and catalogue',()=>{
  assert.ok(widget&&link);assert.equal(link[1],widget[1]);
  assert.ok(app.includes("url.searchParams.set('lang',lang())"));
 });
+
+ test('localized landing and experience pages have reciprocal hreflang and static content',()=>{
+ const paths=['','experiences/sintra-coast/','experiences/private-sintra/','experiences/sintra-walk/'];
+ for(const prefix of ['', 'es/', 'pt/']) for(const p of paths){
+  const html=read(prefix+p+'index.html');
+  assert.ok(html.includes('rel="canonical" href="https://aboutculturethings.com/'+prefix+p+'"'));
+  for(const [code,dir] of [['en',''],['es','es/'],['pt-PT','pt/'],['x-default','']]) assert.ok(html.includes('hreflang="'+code+'" href="https://aboutculturethings.com/'+dir+p+'"'));
+  assert.ok(read('sitemap.xml').includes('<loc>https://aboutculturethings.com/'+prefix+p+'</loc>'));
+  if(p) assert.match(html,/id="dialog-content"><section/);
+  else assert.match(html,/id="faq-list" class="faq-list"><details>/);
+ }
+});
+test('AI summaries agree with current catalogue and defer live conditions to Bókun',()=>{for(const p of ['ai.txt','llms.txt']){const txt=read(p);for(const slug of ['sintra-coast','private-sintra','sintra-walk'])assert.ok(txt.includes('/experiences/'+slug+'/'));assert.doesNotMatch(txt,/Fátima|Évora|€75|40 reviews/);assert.match(txt,/Bókun is the source of truth/);}});

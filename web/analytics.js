@@ -26,7 +26,7 @@
   function startMeta() {
     if (metaLoaded || marketingChoice() !== 'accepted') return;
     // Keep advertising tags off confirmation, administration and test URLs.
-    if (!(location.pathname === '/' || /^\/experiences\/[^/]+\/?$/.test(location.pathname))) return;
+    if (!/^(?:\/(?:es|pt))?\/(?:experiences\/(?:sintra-coast|private-sintra|sintra-walk)\/?)?$/.test(location.pathname)) return;
     if (location.search && /[?&](ref|session_id|email|token|sessionId)=/i.test(location.search)) return;
     if (window.fbq) return; // Avoid reinitialising an existing pixel.
     metaLoaded = true;
@@ -52,7 +52,8 @@
   function language() {
     var fromUrl = new URLSearchParams(location.search).get('lang');
     var selected = document.getElementById('language') || document.getElementById('legal-language');
-    var value = fromUrl || (selected && selected.value) || (function () { try {return localStorage.getItem('act-lang');} catch (_) {return null;} })() || (navigator.language || 'en').slice(0,2);
+    var pathLanguage = location.pathname.match(/^\/(es|pt)(?:\/|$)/);
+    var value = (pathLanguage && pathLanguage[1]) || fromUrl || (selected && selected.value) || (function () { try {return localStorage.getItem('act-lang');} catch (_) {return null;} })() || (navigator.language || 'en').slice(0,2);
     return locales[value] ? value : 'en';
   }
   window.dataLayer = window.dataLayer || [];
@@ -187,8 +188,11 @@
     if (opener) track('select_item',{item_list_name:'Website tours',items:[{item_id:opener.dataset.openTour}]});
     var bookButton = event.target.closest('a.button[href="#tours"],a.button[href="#booking"],a.mobile-cta[href="#tours"],a.mobile-cta[href="#booking"],[data-jump-booking]');
     if (bookButton) track('booking_cta_click',{page_path:location.pathname,cta_type:bookButton.hasAttribute('data-jump-booking')||bookButton.getAttribute('href')==='#booking'?'booking_calendar':'browse_tours'});
-    var contact = event.target.closest('a[href^="https://wa.me/"],a[href^="tel:"]');
-    if (contact) track('contact_click',{page_path:location.pathname,contact_method:contact.href.startsWith('tel:')?'phone':'whatsapp'});
+    var outbound = event.target.closest('a[data-external-booking], .bokun-fallback a');
+    if (outbound && metaLoaded && marketingChoice() === 'accepted' && window.fbq) window.fbq('trackCustom','WebsiteBookingClick',{page_path:location.pathname});
+    if (outbound && outbound.hasAttribute('data-external-booking')) track('external_booking_click',{page_path:location.pathname});
+    var contact = event.target.closest('a[href^="https://wa.me/"],a[href^="tel:"],a[href^="mailto:"]');
+    if (contact) track('contact_click',{page_path:location.pathname,contact_method:contact.href.startsWith('tel:')?'phone':contact.href.startsWith('mailto:')?'email':'whatsapp'});
   });
   addSettingsLink();
   if (getChoice() === 'accepted') startAnalytics();

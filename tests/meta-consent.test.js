@@ -14,3 +14,5 @@ function run(analytics,marketing,path='/'){
 test('marketing stays off without explicit marketing consent',()=>{for(const marketing of [null,'rejected']){const r=run('accepted',marketing);assert.equal(r.window.fbq,undefined);assert.equal(r.scripts.some(s=>s.includes('facebook.net')),false);}});
 test('Meta can be enabled independently of analytics',()=>{const r=run('rejected','accepted');assert.equal(r.scripts.length,1);assert.match(r.scripts[0],/connect\.facebook\.net/);const q=r.window.fbq.queue.map(a=>Array.from(a));assert.equal(q.filter(a=>a[0]==='init'&&a[1]==='1108476268680684').length,1);assert.equal(q.filter(a=>a[0]==='track'&&a[1]==='PageView').length,1);assert.equal(q.some(a=>a[1]==='Purchase'),false);});
 test('Meta is excluded from private payment confirmation pages',()=>{const r=run('rejected','accepted','/thank-you/');assert.equal(r.window.fbq,undefined);});
+
+test('localized marketing pages respect opt-in',()=>{for(const p of ['/es/','/pt/experiences/private-sintra/']){assert.ok(run('rejected','accepted',p).window.fbq);assert.equal(run('accepted','rejected',p).window.fbq,undefined);}});

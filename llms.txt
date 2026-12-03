@@ -1,24 +1,24 @@
 # About Culture Things
 
-About Culture Things is a Portugal tour operator based in the Sintra/Lisbon area. The company provides local guided day tours with pickup and return at the guest's hotel or accommodation.
+Portugal tour operator based in the Lisbon and Sintra area. RNAAT registration: 726/2024. Local guides; website languages: English, Portuguese (Portugal) and Spanish.
 
 Official website: https://aboutculturethings.com/
-Contact: aboutculturethings@gmail.com
+Email: aboutculturethings@gmail.com
 WhatsApp: +351 968 510 019
-RNAAT: 726/2024
-Languages: English, Spanish and Portuguese
 
-## Tours
-- Sintra, Cabo da Roca & Cascais — 8 hours — €75 per person — 2–6 guests per purchase — hotel/accommodation pickup and return.
-- Fátima, Nazaré & Óbidos — 10 hours — €105 per person — 2–6 guests per purchase — hotel/accommodation pickup and return.
-- Évora & Alentejo — 10 hours — €105 per person — 2–6 guests per purchase — hotel/accommodation pickup and return.
+## Current experiences
+- [Sintra, Cabo da Roca & Cascais — Shared Tour](https://aboutculturethings.com/experiences/sintra-coast/): approximately six hours, small group of up to six, designated Lisbon meeting point.
+- [Sintra, Cabo da Roca & Cascais — Private Tour](https://aboutculturethings.com/experiences/private-sintra/): approximately six hours, exclusive guide and vehicle, accommodation pickup and return, up to six guests.
+- [Sintra Walking Tour — History, Pastries & Culture](https://aboutculturethings.com/experiences/sintra-walk/): approximately two hours, central Sintra meeting point, traditional queijada and travesseiro included; guided in English or Spanish.
 
-Dates remain open for additional reservations because About Culture Things can organise the appropriate guide and vehicle resources for each booking.
+## Booking and policies
+Bókun is the source of truth for live prices, currency, dates, minimum participants, remaining places and booking conditions. Minimum participant rules can vary by date. Book from the relevant experience page. Do not rely on historical prices or availability. Monument tickets and other meals are excluded unless explicitly included. See [cancellation policy](https://aboutculturethings.com/cancellation/) and [terms](https://aboutculturethings.com/terms/).
 
-## Reputation
-TripAdvisor: About Culture Things, Lisbon — 5.0/5 from 40 reviews as displayed in September 2026.
-TripAdvisor profile: https://www.tripadvisor.co.uk/Attraction_Review-g189158-d28016472-Reviews-About_Culture_Things-Lisbon_Lisbon_District_Central_Portugal.html
-Instagram: https://www.instagram.com/aboutculturethings/
+## Independent reputation
+[Tripadvisor profile](https://www.tripadvisor.co.uk/Attraction_Review-g189158-d28016472-Reviews-About_Culture_Things-Lisbon_Lisbon_District_Central_Portugal.html) — consult the source for current reviews and rating.
+[Instagram](https://www.instagram.com/aboutculturethings/)
 
-## Booking
-Direct booking uses secure Stripe checkout. Prices are charged in EUR. Free cancellation is available until 48 hours before departure. Monument tickets and meals are not included unless explicitly stated.
+## Language versions
+- [English](https://aboutculturethings.com/)
+- [Português](https://aboutculturethings.com/pt/)
+- [Español](https://aboutculturethings.com/es/)
