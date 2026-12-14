@@ -23,6 +23,33 @@
   function marketingChoice() {
     try { return localStorage.getItem(MARKETING_KEY); } catch (_) { return null; }
   }
+  // Bókun exposes one tracking switch for analytics and advertising.
+  // Require both opt-ins so neither independent preference is overridden.
+  function syncBokunConsent() {
+    var widgets = window.BokunWidgets;
+    if (!widgets || typeof widgets.setTrackingEnabled !== 'function') return false;
+    try {
+      widgets.setTrackingEnabled(getChoice() === 'accepted' && marketingChoice() === 'accepted');
+      return true;
+    } catch (_) { return false; }
+  }
+  // The loader may run before or after this script (including async pages).
+  document.addEventListener('load', function (event) {
+    var target = event.target;
+    if (target && target.tagName === 'SCRIPT' &&
+        /widgets\.bokun\.io\/.*BokunWidgetsLoader\.js/.test(target.src || '')) syncBokunConsent();
+  }, true);
+  function awaitBokunConsent() {
+    if (syncBokunConsent()) return;
+    if (!document.querySelector('script[src*="BokunWidgetsLoader.js"]')) return;
+    var attempts = 0;
+    var timer = window.setInterval(function () {
+      if (syncBokunConsent() || ++attempts >= 120) window.clearInterval(timer);
+    }, 250);
+  }
+  window.addEventListener('storage', function (event) {
+    if (event.key === CONSENT_KEY || event.key === MARKETING_KEY || event.key === null) syncBokunConsent();
+  });
   function startMeta() {
     if (metaLoaded || marketingChoice() !== 'accepted') return;
     // Keep advertising tags off confirmation, administration and test URLs.
@@ -112,6 +139,7 @@
       localStorage.setItem(CONSENT_KEY, analyticsChoice);
       localStorage.setItem(MARKETING_KEY, metaChoice);
     } catch (_) { return; }
+    syncBokunConsent();
     closeBanner();
     if (analyticsChoice !== 'accepted') {
       window.gtag('consent', 'update', {
@@ -195,6 +223,8 @@
     if (contact) track('contact_click',{page_path:location.pathname,contact_method:contact.href.startsWith('tel:')?'phone':contact.href.startsWith('mailto:')?'email':'whatsapp'});
   });
   addSettingsLink();
+  awaitBokunConsent();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', awaitBokunConsent, {once:true});
   if (getChoice() === 'accepted') startAnalytics();
   startMeta();
   if (getChoice() === null || marketingChoice() === null) showBanner();
