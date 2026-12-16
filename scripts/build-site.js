@@ -8,12 +8,13 @@ const output = path.join(root, 'dist');
 const pages = [
   'index.html', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'ai.txt',
   'llms.txt', 'favicon.png', 'apple-touch-icon.png',
+  'site/fonts/dmsans-OFL.txt', 'site/fonts/newsreader-OFL.txt',
 ];
 const directories = [
   'es', 'pt', 'experiences', 'guides', 'terms', 'privacy', 'cancellation',
-  'thank-you', 'admin', 'test', 'site/images', 'template/css', 'template/js', 'web',
+  'thank-you', 'admin', 'test', 'site/images', 'site/fonts', 'template/css', 'template/js', 'web',
 ];
-const publicAsset = /\.(?:html|css|js|webp|png|jpe?g|svg|ico)$/i;
+const publicAsset = /\.(?:html|css|js|webp|png|jpe?g|svg|ico|woff2)$/i;
 
 function copy(relativePath) {
   const target = path.join(output, relativePath);

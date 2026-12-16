@@ -218,7 +218,7 @@
     if (bookButton) track('booking_cta_click',{page_path:location.pathname,cta_type:bookButton.hasAttribute('data-jump-booking')||bookButton.getAttribute('href')==='#booking'?'booking_calendar':'browse_tours'});
     var outbound = event.target.closest('a[data-external-booking], .bokun-fallback a');
     if (outbound && metaLoaded && marketingChoice() === 'accepted' && window.fbq) window.fbq('trackCustom','WebsiteBookingClick',{page_path:location.pathname});
-    if (outbound && outbound.hasAttribute('data-external-booking')) track('external_booking_click',{page_path:location.pathname});
+    if (outbound) track('external_booking_click',{page_path:location.pathname});
     var contact = event.target.closest('a[href^="https://wa.me/"],a[href^="tel:"],a[href^="mailto:"]');
     if (contact) track('contact_click',{page_path:location.pathname,contact_method:contact.href.startsWith('tel:')?'phone':contact.href.startsWith('mailto:')?'email':'whatsapp'});
   });
