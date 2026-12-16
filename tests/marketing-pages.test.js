@@ -25,7 +25,7 @@ test('tour detail pages use the current shared CSS and JavaScript assets',()=>{
  for(const slug of ['sintra-coast','private-sintra','sintra-walk']){
   const html=read('experiences/'+slug+'/index.html');
   assert.ok(html.includes('web/refined.css?v=12'),slug);
-  assert.ok(html.includes('web/app.js?v=24'),slug);
+  assert.ok(html.includes('web/app.js?v='+(slug==='private-sintra'?25:24)),slug);
  }
 });
 
@@ -121,3 +121,11 @@ test('live booking fallback uses the same Bókun channel and catalogue',()=>{
  }
 });
 test('AI summaries agree with current catalogue and defer live conditions to Bókun',()=>{for(const p of ['ai.txt','llms.txt']){const txt=read(p);for(const slug of ['sintra-coast','private-sintra','sintra-walk'])assert.ok(txt.includes('/experiences/'+slug+'/'));assert.doesNotMatch(txt,/Fátima|Évora|€75|40 reviews/);assert.match(txt,/Bókun is the source of truth/);}});
+
+test('private tour pages explain Bókun group minimum and offer a direct date enquiry',()=>{
+ const js=read('web/app.js');
+ assert.match(js,/function privateBookingHelp\(t\)/);
+ assert.ok(js.includes('Select 4–6 guests in the booking calendar'));
+ assert.ok(js.includes('Ask Rita about a date'));
+ for(const prefix of ['', 'es/', 'pt/']) assert.ok(read(prefix+'experiences/private-sintra/index.html').includes('web/app.js?v=25'));
+});
