@@ -688,9 +688,9 @@ const otherMoney=price=>money(price,currency==='EUR'?'USD':'EUR');
 function privateBookingHelp(t){
  if(t.id!=='private')return '';
  const copy={
-  en:['Select 3–6 guests in the booking calendar. From 9 February to 21 March 2027, a minimum of 4 guests applies, subject to availability. No dates? Ask Rita.','Ask Rita about a date','Hello Rita, I would like to check availability for a private Sintra tour. Date: ; Number of guests: '],
-  es:['Selecciona entre 3 y 6 personas en el calendario. Del 9 de febrero al 21 de marzo de 2027, el mínimo es de 4 personas, sujeto a disponibilidad. ¿Sin fechas? Consulta a Rita.','Consultar una fecha con Rita','Hola Rita, quisiera consultar disponibilidad para un tour privado por Sintra. Fecha: ; Número de personas: '],
-  pt:['Selecione entre 3 e 6 pessoas no calendário. De 9 de fevereiro a 21 de março de 2027, o mínimo é de 4 pessoas, sujeito a disponibilidade. Sem datas? Fale com a Rita.','Consultar uma data com a Rita','Olá Rita, gostaria de confirmar a disponibilidade para um tour privado em Sintra. Data: ; Número de pessoas: ']
+  en:['Select 3–6 guests in the booking calendar. From 9 February to 21 March 2027, a minimum of 4 guests applies, subject to availability. Closed 17 February–18 March 2027, inclusive. No dates? Ask Rita.','Ask Rita about a date','Hello Rita, I would like to check availability for a private Sintra tour. Date: ; Number of guests: '],
+  es:['Selecciona entre 3 y 6 personas en el calendario. Del 9 de febrero al 21 de marzo de 2027, el mínimo es de 4 personas, sujeto a disponibilidad. Cerrado del 17 de febrero al 18 de marzo de 2027, ambos inclusive. ¿Sin fechas? Consulta a Rita.','Consultar una fecha con Rita','Hola Rita, quisiera consultar disponibilidad para un tour privado por Sintra. Fecha: ; Número de personas: '],
+  pt:['Selecione entre 3 e 6 pessoas no calendário. De 9 de fevereiro a 21 de março de 2027, o mínimo é de 4 pessoas, sujeito a disponibilidade. Encerrado de 17 de fevereiro a 18 de março de 2027, inclusive. Sem datas? Fale com a Rita.','Consultar uma data com a Rita','Olá Rita, gostaria de confirmar a disponibilidade para um tour privado em Sintra. Data: ; Número de pessoas: ']
  }[lang()];
  return '<p>'+esc(copy[0])+'</p><p><a href="https://wa.me/351968510019?text='+encodeURIComponent(copy[2])+'" target="_blank" rel="noopener noreferrer">'+esc(copy[1])+' ↗</a></p>';
 }

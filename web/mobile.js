@@ -1,4 +1,4 @@
-// Navigation and reduced-motion preference. Booking validation lives in app.js.
+// Responsive navigation. Booking validation lives in app.js.
 (() => {
  const header=document.querySelector('.header');
  const button=document.createElement('button');
@@ -13,8 +13,6 @@
  drawer.addEventListener('click',e=>{if(e.target.closest('a'))close()});
  document.addEventListener('keydown',e=>{if(drawer.hidden)return;if(e.key==='Escape'){close();button.focus()}if(e.key==='Tab'){const links=[button,...drawer.querySelectorAll('a')];if(e.shiftKey&&document.activeElement===links[0]){e.preventDefault();links.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===links.at(-1)){e.preventDefault();button.focus()}}});
  matchMedia('(min-width:1101px)').addEventListener('change',e=>{if(e.matches)close()});
- const video=document.querySelector('.hero-video');
- const reduced=matchMedia('(prefers-reduced-motion:reduce)');if(video&&reduced.matches){video.autoplay=false;video.pause()}reduced.addEventListener('change',e=>{if(video&&e.matches)video.pause()});
  window.addEventListener('act:language-changed',translate);translate();
  document.addEventListener('pointerdown',e=>{if(!drawer.hidden&&!drawer.contains(e.target)&&!button.contains(e.target))close()});
  window.addEventListener('hashchange',()=>{if(!drawer.hidden)close()});

@@ -10,7 +10,7 @@ test('homepage renders exactly one Bókun tour catalogue',()=>{
  assert.ok(html.includes('product-list/115653'));
  assert.doesNotMatch(html,/class="tour-directory"/);
  assert.equal((html.match(/data-tour-link=/g)||[]).length,0);
- assert.ok(html.includes('web/refined.css?v=12'));
+ assert.ok(html.includes('web/refined.css?v=13'));
 });
 
 test('booking copy is translated while the redundant tour directory is removed',()=>{
@@ -24,8 +24,8 @@ test('booking copy is translated while the redundant tour directory is removed',
 test('tour detail pages use the current shared CSS and JavaScript assets',()=>{
  for(const slug of ['sintra-coast','private-sintra','sintra-walk']){
   const html=read('experiences/'+slug+'/index.html');
-  assert.ok(html.includes('web/refined.css?v=12'),slug);
-  assert.ok(html.includes('web/app.js?v='+(slug==='private-sintra'?27:24)),slug);
+  assert.ok(html.includes('web/refined.css?v=13'),slug);
+  assert.ok(html.includes('web/app.js?v=28'),slug);
  }
 });
 
@@ -127,12 +127,20 @@ test('private tour pages explain Bókun group minimum and offer a direct date en
  assert.match(js,/function privateBookingHelp\(t\)/);
  assert.ok(js.includes('Select 3–6 guests in the booking calendar'));
  assert.ok(js.includes('Ask Rita about a date'));
- for(const prefix of ['', 'es/', 'pt/']) assert.ok(read(prefix+'experiences/private-sintra/index.html').includes('web/app.js?v=27'));
+ for(const prefix of ['', 'es/', 'pt/']) assert.ok(read(prefix+'experiences/private-sintra/index.html').includes('web/app.js?v=28'));
 });
 
-test('private tour travel-window minimum is consistent across the localized homepages and detail pages',()=>{
- for(const prefix of ['', 'es/', 'pt/']){
+test('private tour travel-window rules are consistent across the localized homepages and detail pages',()=>{
+ const closures = {
+  '': 'Closed 17 February–18 March 2027, inclusive.',
+  'es/': 'Cerrado del 17 de febrero al 18 de marzo de 2027, ambos inclusive.',
+  'pt/': 'Encerrado de 17 de fevereiro a 18 de março de 2027, inclusive.',
+ };
+ for(const [prefix, closure] of Object.entries(closures)){
   const home=read(prefix+'index.html'); const detail=read(prefix+'experiences/private-sintra/index.html');
+  assert.ok(home.includes(closure),prefix);
+  assert.ok(detail.includes(closure),prefix);
+  assert.ok(read('web/app.js').includes(closure),prefix);
   assert.match(home,/3–6/); assert.match(home,/2027/); assert.match(detail,/2027/); assert.match(detail,/3–6|De tres a seis personas|De três a seis pessoas/);
   assert.doesNotMatch(home,/Select 4 or more adults|Selecciona 4 adultos o más|Selecione 4 ou mais adultos/);
  }
