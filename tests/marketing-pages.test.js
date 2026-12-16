@@ -10,7 +10,7 @@ test('homepage renders exactly one Bókun tour catalogue',()=>{
  assert.ok(html.includes('product-list/115653'));
  assert.doesNotMatch(html,/class="tour-directory"/);
  assert.equal((html.match(/data-tour-link=/g)||[]).length,0);
- assert.ok(html.includes('web/refined.css?v=14'));
+ assert.ok(html.includes('web/refined.css?v=15'));
  assert.doesNotMatch(html,/hero-proof|class="section why"|fonts\.googleapis\.com/);
  assert.match(html,/web\/fonts\.css/);
 });
@@ -26,8 +26,8 @@ test('booking copy is translated while the redundant tour directory is removed',
 test('tour detail pages use the current shared CSS and JavaScript assets',()=>{
  for(const slug of ['sintra-coast','private-sintra','sintra-walk']){
   const html=read('experiences/'+slug+'/index.html');
-  assert.ok(html.includes('web/refined.css?v=14'),slug);
-  assert.ok(html.includes('web/app.js?v=29'),slug);
+  assert.ok(html.includes('web/refined.css?v=15'),slug);
+  assert.ok(html.includes('web/app.js?v=30'),slug);
  }
 });
 
@@ -129,7 +129,7 @@ test('private tour pages explain Bókun group minimum and offer a direct date en
  assert.match(js,/function privateBookingHelp\(t\)/);
  assert.ok(js.includes('Select 3–6 guests in the booking calendar'));
  assert.ok(js.includes('Ask Rita about a date'));
- for(const prefix of ['', 'es/', 'pt/']) assert.ok(read(prefix+'experiences/private-sintra/index.html').includes('web/app.js?v=29'));
+ for(const prefix of ['', 'es/', 'pt/']) assert.ok(read(prefix+'experiences/private-sintra/index.html').includes('web/app.js?v=30'));
 });
 
 test('private tour travel-window rules are consistent across the localized homepages and detail pages',()=>{

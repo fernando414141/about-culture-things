@@ -10,6 +10,8 @@
   var loaded = false;
   var pendingPurchase = null;
   var banner = null;
+  var temporaryAnalytics = null;
+  var temporaryMarketing = null;
   var locales = {
     en: {title:'Analytics cookies',text:'With your permission, we use Google Analytics to understand visits and bookings. Optional analytics stays off unless you accept.',accept:'Accept analytics',reject:'Reject analytics',settings:'Cookie settings',privacy:'Privacy policy'},
     pt: {title:'Cookies de análise',text:'Com a sua autorização, usamos o Google Analytics para compreender as visitas e reservas. A análise opcional fica desativada até aceitar.',accept:'Aceitar análise',reject:'Rejeitar análise',settings:'Definições de cookies',privacy:'Política de privacidade'},
@@ -21,7 +23,7 @@
     es:{title:'Preferencias de cookies',text:'Usamos cookies opcionales de Google Analytics y Meta Pixel para medir visitas y publicidad. Tu elección no afecta a las reservas.',analytics:'Análisis (Google)',marketing:'Marketing (Meta)',accept:'Aceptar todo',reject:'Rechazar todo',save:'Guardar preferencias'}
   };
   function marketingChoice() {
-    try { return localStorage.getItem(MARKETING_KEY); } catch (_) { return null; }
+    try { return localStorage.getItem(MARKETING_KEY); } catch (_) { return temporaryMarketing; }
   }
   // Bókun exposes one tracking switch for analytics and advertising.
   // Require both opt-ins so neither independent preference is overridden.
@@ -74,7 +76,7 @@
     // Bókun owns events within its booking widget. Never infer Purchase from a click.
   }
   function getChoice() {
-    try { return localStorage.getItem(CONSENT_KEY); } catch (_) { return null; }
+    try { return localStorage.getItem(CONSENT_KEY); } catch (_) { return temporaryAnalytics; }
   }
   function language() {
     var fromUrl = new URLSearchParams(location.search).get('lang');
@@ -138,7 +140,10 @@
     try {
       localStorage.setItem(CONSENT_KEY, analyticsChoice);
       localStorage.setItem(MARKETING_KEY, metaChoice);
-    } catch (_) { return; }
+    } catch (_) {
+      temporaryAnalytics = analyticsChoice;
+      temporaryMarketing = metaChoice;
+    }
     syncBokunConsent();
     closeBanner();
     if (analyticsChoice !== 'accepted') {
@@ -218,7 +223,7 @@
     if (bookButton) track('booking_cta_click',{page_path:location.pathname,cta_type:bookButton.hasAttribute('data-jump-booking')||bookButton.getAttribute('href')==='#booking'?'booking_calendar':'browse_tours'});
     var outbound = event.target.closest('a[data-external-booking], .bokun-fallback a');
     if (outbound && metaLoaded && marketingChoice() === 'accepted' && window.fbq) window.fbq('trackCustom','WebsiteBookingClick',{page_path:location.pathname});
-    if (outbound) track('external_booking_click',{page_path:location.pathname});
+    if (outbound) track('external_booking_click',{page_path:location.pathname,tour_id:document.body.dataset.tour||'catalogue'});
     var contact = event.target.closest('a[href^="https://wa.me/"],a[href^="tel:"],a[href^="mailto:"]');
     if (contact) track('contact_click',{page_path:location.pathname,contact_method:contact.href.startsWith('tel:')?'phone':contact.href.startsWith('mailto:')?'email':'whatsapp'});
   });

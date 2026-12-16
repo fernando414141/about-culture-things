@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/web/fonts.css?v=1">
   <link rel="stylesheet" href="/web/styles.css?v=3">
-  <link rel="stylesheet" href="/web/refined.css?v=14">
+  <link rel="stylesheet" href="/web/refined.css?v=15">
   <link rel="stylesheet" href="/web/analytics.css?v=3">
   <link rel="preconnect" href="https://widgets.bokun.io" crossorigin>
   <script type="text/javascript" src="https://widgets.bokun.io/assets/javascripts/apps/build/BokunWidgetsLoader.js?bookingChannelUUID=0ad24c27-4662-4b4a-84b5-529459e1edd9" defer></script>
@@ -38,18 +38,18 @@
     <div class="header-actions"><select id="language" aria-label="Idioma"><option value="en">EN</option><option value="pt" selected>PT</option><option value="es">ES</option></select><a class="button small" href="#tours" data-copy="book">Reservar</a></div>
   </header>
 
+  <main id="main">
   <section class="hero" id="top">
     <img class="hero-photo" src="/site/images/hero-960.webp" srcset="/site/images/hero-640.webp 640w, /site/images/hero-960.webp 960w" sizes="100vw" alt="" fetchpriority="high">
     <div class="hero-overlay"></div>
     <div class="hero-copy"><h1 data-copy="heroTitle">Descubra Sintra e a costa atlântica.</h1><p data-copy="heroText">Tours privados, em grupos pequenos e a pé com guia local.</p><div class="hero-actions"><a class="button light" href="#tours" data-copy="explore">Escolher tour</a></div></div>
   </section>
 
-  <main id="main">
     <section class="section tours" id="tours">
       <div class="section-head"><h2 data-copy="toursTitle">Passeios em Sintra</h2></div>
       <!-- Bókun is the catalogue source of truth: products are managed in Product List 115653. -->
       <p class="bokun-product-list-hint" data-copy="productListHint">Escolha um tour para ver datas e preços.</p>
-      <p class="private-calendar-help">Tour privado: 3–6 pessoas (mínimo de 4 de 9 de fevereiro a 21 de março de 2027, sujeito a disponibilidade). Encerrado de 17 de fevereiro a 18 de março de 2027, inclusive. <a data-open-tour="private" href="/pt/experiences/private-sintra/">Reservas e ajuda para o tour privado.</a></p>
+      <details class="private-calendar-help"><summary>Passeio privado · 3–6 pessoas</summary><p>Mínimo de 4 pessoas de 9 de fevereiro a 21 de março de 2027, sujeito a disponibilidade. Encerrado de 17 de fevereiro a 18 de março de 2027, inclusive. <a data-open-tour="private" href="/pt/experiences/private-sintra/">Reservas e ajuda para o tour privado.</a></p></details>
       <div class="bokunWidget bokun-product-list" data-src="https://widgets.bokun.io/online-sales/0ad24c27-4662-4b4a-84b5-529459e1edd9/product-list/115653"></div>
       <script>(function(){var w=document.querySelector(".bokun-product-list");var language=(document.documentElement.lang||"en").slice(0,2).toLowerCase();if(!["en","pt","es"].includes(language))language="en";w.dataset.src+="?lang="+encodeURIComponent(language);})();</script>
       <p class="bokun-fallback"><a data-live-calendar data-copy="liveCalendar" href="https://widgets.bokun.io/online-sales/0ad24c27-4662-4b4a-84b5-529459e1edd9/product-list/115653" target="_blank" rel="noopener noreferrer">Abrir calendário</a> ↗</p>
@@ -74,8 +74,8 @@
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":["Organization","TravelAgency"],"name":"About Culture Things","url":"https://aboutculturethings.com/","logo":"https://aboutculturethings.com/favicon.png","description":"Reserve tours em grupo pequeno ou privados por Sintra, Cabo da Roca e Cascais, com guia local. Consulte a disponibilidade e reserve diretamente. Passeios a pé em Sintra.","@id":"https://aboutculturethings.com/#organization","email":"aboutculturethings@gmail.com","telephone":"+351968510019","identifier":{"@type":"PropertyValue","propertyID":"RNAAT","value":"726/2024"},"areaServed":["Sintra","Lisbon","Cascais"],"sameAs":["https://www.tripadvisor.co.uk/Attraction_Review-g189158-d28016472-Reviews-About_Culture_Things-Lisbon_Lisbon_District_Central_Portugal.html","https://www.instagram.com/aboutculturethings/"]}</script>
 
-  <script src="/web/analytics.js?v=6"></script>
-  <script src="/web/app.js?v=29"></script>
+  <script src="/web/analytics.js?v=7"></script>
+  <script src="/web/app.js?v=30"></script>
   <script src="/web/mobile.js?v=9"></script>
 </body>
 </html>

@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/web/fonts.css?v=1">
   <link rel="stylesheet" href="/web/styles.css?v=3">
-  <link rel="stylesheet" href="/web/refined.css?v=14">
+  <link rel="stylesheet" href="/web/refined.css?v=15">
   <link rel="stylesheet" href="/web/analytics.css?v=3">
   <link rel="preconnect" href="https://widgets.bokun.io" crossorigin>
   <script type="text/javascript" src="https://widgets.bokun.io/assets/javascripts/apps/build/BokunWidgetsLoader.js?bookingChannelUUID=0ad24c27-4662-4b4a-84b5-529459e1edd9" defer></script>
@@ -38,18 +38,18 @@
     <div class="header-actions"><select id="language" aria-label="Language"><option value="en" selected>EN</option><option value="pt">PT</option><option value="es">ES</option></select><a class="button small" href="#tours" data-copy="book">Book now</a></div>
   </header>
 
+  <main id="main">
   <section class="hero" id="top">
     <img class="hero-photo" src="/site/images/hero-960.webp" srcset="/site/images/hero-640.webp 640w, /site/images/hero-960.webp 960w" sizes="100vw" alt="" fetchpriority="high">
     <div class="hero-overlay"></div>
     <div class="hero-copy"><h1 data-copy="heroTitle">Explore Sintra &amp; the Atlantic coast.</h1><p data-copy="heroText">Small-group, private and walking tours with a local guide.</p><div class="hero-actions"><a class="button light" href="#tours" data-copy="explore">Choose your tour</a></div></div>
   </section>
 
-  <main id="main">
     <section class="section tours" id="tours">
       <div class="section-head"><h2 data-copy="toursTitle">Tours in Sintra</h2></div>
       <!-- Bókun is the catalogue source of truth: products are managed in Product List 115653. -->
       <p class="bokun-product-list-hint" data-copy="productListHint">Select a tour to see dates and prices.</p>
-      <p class="private-calendar-help">Private tour: 3–6 guests (minimum 4 from 9 February to 21 March 2027, subject to availability). Closed 17 February–18 March 2027, inclusive. <a data-open-tour="private" href="/experiences/private-sintra/">Private tour booking and help.</a></p>
+      <details class="private-calendar-help"><summary>Private tour · 3–6 guests</summary><p>At least 4 guests from 9 February to 21 March 2027, subject to availability. Closed 17 February–18 March 2027, inclusive. <a data-open-tour="private" href="/experiences/private-sintra/">Private tour booking and help.</a></p></details>
       <div class="bokunWidget bokun-product-list" data-src="https://widgets.bokun.io/online-sales/0ad24c27-4662-4b4a-84b5-529459e1edd9/product-list/115653"></div>
       <script>(function(){var w=document.querySelector(".bokun-product-list");var language=(document.documentElement.lang||"en").slice(0,2).toLowerCase();if(!["en","pt","es"].includes(language))language="en";w.dataset.src+="?lang="+encodeURIComponent(language);})();</script>
       <p class="bokun-fallback"><a data-live-calendar data-copy="liveCalendar" href="https://widgets.bokun.io/online-sales/0ad24c27-4662-4b4a-84b5-529459e1edd9/product-list/115653" target="_blank" rel="noopener noreferrer">Open booking calendar</a> ↗</p>
@@ -74,8 +74,8 @@
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":["Organization","TravelAgency"],"name":"About Culture Things","url":"https://aboutculturethings.com/","logo":"https://aboutculturethings.com/favicon.png","description":"Book small-group and private Sintra tours from Lisbon via Cabo da Roca and Cascais. Local guides, live availability and secure direct booking. Sintra walking tours too.","@id":"https://aboutculturethings.com/#organization","email":"aboutculturethings@gmail.com","telephone":"+351968510019","identifier":{"@type":"PropertyValue","propertyID":"RNAAT","value":"726/2024"},"areaServed":["Sintra","Lisbon","Cascais"],"sameAs":["https://www.tripadvisor.co.uk/Attraction_Review-g189158-d28016472-Reviews-About_Culture_Things-Lisbon_Lisbon_District_Central_Portugal.html","https://www.instagram.com/aboutculturethings/"]}</script>
 
-  <script src="/web/analytics.js?v=6"></script>
-  <script src="/web/app.js?v=29"></script>
+  <script src="/web/analytics.js?v=7"></script>
+  <script src="/web/app.js?v=30"></script>
   <script src="/web/mobile.js?v=9"></script>
 </body>
 </html>

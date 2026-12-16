@@ -580,8 +580,8 @@ const TOUR_DECISIONS={
  en:{
   heading:"Before you book",
   trust:"Read genuine guest reviews on Tripadvisor",
-  private:["Exclusive guide and vehicle for your group","Pickup and return at your accommodation","6-hour tour · 3–6 guests"],
-  shared:["Small shared group · up to 6 guests","Meet at the designated location in Lisbon","6-hour tour · Sintra, Cabo da Roca and Cascais"],
+  private:["Exclusive guide and vehicle for your group","Pickup and return at your accommodation","5½-hour tour · 3–6 guests"],
+  shared:["Small shared group · up to 6 guests","Meet at the designated location in Lisbon","5½-hour tour · Sintra, Cabo da Roca and Cascais"],
   walk:["2-hour guided walk in historic Sintra","Two tastings included: queijada and travesseiro","Meet at Sintra Town Hall · 1–10 guests"],
   notices:{
    private:"Important: The Pena Palace is pictured as a Sintra landmark. The published tour covers historic Sintra, Cabo da Roca and Cascais; admission to Pena Palace or other monuments is not included.",
@@ -594,8 +594,8 @@ const TOUR_DECISIONS={
  es:{
   heading:"Antes de reservar",
   trust:"Lee opiniones auténticas en Tripadvisor",
-  private:["Guía y vehículo exclusivos para tu grupo","Recogida y regreso a tu alojamiento","Tour de 6 horas · 3–6 personas"],
-  shared:["Grupo compartido reducido · hasta 6 personas","Encuentro en el punto indicado de Lisboa","Tour de 6 horas · Sintra, Cabo da Roca y Cascais"],
+  private:["Guía y vehículo exclusivos para tu grupo","Recogida y regreso a tu alojamiento","Tour de 5 h 30 min · 3–6 personas"],
+  shared:["Grupo compartido reducido · hasta 6 personas","Encuentro en el punto indicado de Lisboa","Tour de 5 h 30 min · Sintra, Cabo da Roca y Cascais"],
   walk:["Visita guiada de 2 horas por Sintra","Dos degustaciones incluidas: queijada y travesseiro","Encuentro en el Ayuntamiento de Sintra · 1–10 personas"],
   notices:{
    private:"Importante: la imagen del Palacio da Pena representa Sintra. El recorrido publicado visita el centro histórico, Cabo da Roca y Cascais; las entradas al Palacio da Pena y otros monumentos no están incluidas.",
@@ -608,8 +608,8 @@ const TOUR_DECISIONS={
  pt:{
   heading:"Antes de reservar",
   trust:"Leia avaliações autênticas no Tripadvisor",
-  private:["Guia e veículo exclusivos para o seu grupo","Recolha e regresso ao alojamento","Passeio de 6 horas · 3–6 pessoas"],
-  shared:["Grupo partilhado reduzido · até 6 pessoas","Encontro no local indicado em Lisboa","Passeio de 6 horas · Sintra, Cabo da Roca e Cascais"],
+  private:["Guia e veículo exclusivos para o seu grupo","Recolha e regresso ao alojamento","Passeio de 5 h 30 min · 3–6 pessoas"],
+  shared:["Grupo partilhado reduzido · até 6 pessoas","Encontro no local indicado em Lisboa","Passeio de 5 h 30 min · Sintra, Cabo da Roca e Cascais"],
   walk:["Visita guiada de 2 horas pelo centro histórico de Sintra","Duas degustações incluídas: queijada e travesseiro","Encontro na Câmara Municipal de Sintra · 1–10 pessoas"],
   notices:{
    private:"Importante: a fotografia do Palácio da Pena ilustra Sintra. O percurso anunciado inclui o centro histórico, Cabo da Roca e Cascais; os bilhetes para o Palácio da Pena e outros monumentos não estão incluídos.",
@@ -624,7 +624,7 @@ const TRIPADVISOR_REVIEWS='https://www.tripadvisor.co.uk/Attraction_Review-g1891
 function decisionBlock(t){
  const copy=TOUR_DECISIONS[lang()];
  return `<section class="tour-decision" aria-label="${esc(copy.heading)}">
-   <h3>${esc(copy.heading)}</h3>
+   <h2>${esc(copy.heading)}</h2>
    <ul>${copy[t.id].map(item=>`<li>${esc(item)}</li>`).join('')}</ul>
    <p class="tour-expectation">${esc(copy.notices[t.id])}</p>
    <a href="${TRIPADVISOR_REVIEWS}" target="_blank" rel="noopener noreferrer">${esc(c().rating)} ↗</a>
@@ -635,13 +635,9 @@ const BOKUN_CALENDARS={shared:'https://widgets.bokun.io/online-sales/0ad24c27-46
 // The site's language must also be passed to the third-party checkout iframe.
 // Bókun documents ?lang=en|es|pt as the highest-priority widget locale override.
 const localizedBokunUrl=id=>BOKUN_CALENDARS[id]+'?lang='+encodeURIComponent(lang());
-const grid=document.getElementById('tour-grid');
 const dialog=document.getElementById('tour-dialog');
 const dialogContent=document.getElementById('dialog-content');
 const languageSelect=document.getElementById('language');
-const currencySelect=document.getElementById('currency');
-let currency=['EUR','USD'].includes(localStorage.getItem('act-currency'))?localStorage.getItem('act-currency'):'EUR';
-let exchange={rate:1.1215,date:'2026-10-20'};
 
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const lang=()=>LANGS.includes(languageSelect?.value)?languageSelect.value:'en';
@@ -653,8 +649,6 @@ const SEO_HOME={
 };
 
 const tourText=(tour,key)=>tour[key]?.[lang()]||tour[key]?.en||'';
-const money=(price,unit=currency)=>(unit==='USD'?'≈ ':'')+new Intl.NumberFormat(lang()==='pt'?'pt-PT':lang(),{style:'currency',currency:unit}).format(price*(unit==='USD'?exchange.rate:1));
-const otherMoney=price=>money(price,currency==='EUR'?'USD':'EUR');
 function privateBookingHelp(t){
  if(t.id!=='private')return '';
  const copy={
@@ -664,46 +658,71 @@ function privateBookingHelp(t){
  }[lang()];
  return '<p>'+esc(copy[0])+'</p><p><a href="https://wa.me/351968510019?text='+encodeURIComponent(copy[2])+'" target="_blank" rel="noopener noreferrer">'+esc(copy[1])+' ↗</a></p>';
 }
-function priceBlock(t){return '<span class="bokun-price-prompt">'+esc(({en:'See live price and availability',pt:'Ver preço e disponibilidade',es:'Ver precio y disponibilidad'})[lang()])+'</span>';}
-function refreshPrices(){renderTours();document.querySelectorAll('[data-price-tour]').forEach(n=>{const t=TOURS.find(t=>t.id===n.dataset.priceTour);if(t)n.innerHTML=priceBlock(t);});const note=document.getElementById('fx-note');if(note)note.textContent='';}
-
-function renderTours(){
-  if(!grid)return;
-  const x=c();
-  const urls={shared:'sintra-coast',private:'private-sintra',walk:'sintra-walk'};
-  grid.innerHTML=TOURS.map((t,i)=>{
-    const srcset=t.id==='walk'?'/site/images/sintra-pastries-480.webp 480w, /site/images/sintra-pastries-960.webp 960w':t.id==='private'?'/site/images/sintra-pena-480.webp 480w, /site/images/sintra-pena-960.webp 960w':'';
-    return `<article class="tour-card">
-      <div class="tour-media"><span class="tour-badge">${esc(x.badge[i])}</span><img src="${t.image}" ${srcset?'srcset="'+srcset+'"':''} alt="${esc(tourText(t,'title'))}" loading="lazy" decoding="async" sizes="(max-width:760px) 100vw, 33vw" width="640" height="480"></div>
-      <div class="tour-body"><span class="tour-meta">${t.hours} ${esc(x.hours)}</span><h3>${esc(tourText(t,'title'))}</h3><p>${esc(tourText(t,'summary'))}</p>
-      <div class="tour-keyline">${esc(x.cardHighlights[i])}</div>
-      <div class="tour-bottom"><p class="price">${priceBlock(t)}</p><a data-open-tour="${t.id}" href="${localePath('/experiences/'+urls[t.id]+'/')}" class="button card-cta" aria-label="${esc(x.view)}: ${esc(tourText(t,'title'))}">${esc(x.view)}</a></div></div></article>`;
-  }).join('');
-}
-
 async function openTour(id){const t=TOURS.find(item=>item.id===id);if(!t)return;const x=c(),title=tourText(t,'title'),route=t.route[lang()]||t.route.en;dialogContent.innerHTML=`<div class="tour-visuals"><img class="dialog-hero" src="${t.image}" srcset="${t.id==='walk'?'/site/images/sintra-pastries-480.webp 480w, /site/images/sintra-pastries-960.webp 960w':t.id==='private'?'/site/images/sintra-pena-480.webp 480w, /site/images/sintra-pena-960.webp 960w, /site/images/sintra-pena-1440.webp 1440w':'/site/images/Cabo%20da%20Roca-640.webp 640w'}" sizes="(max-width:760px) 100vw, 780px" decoding="async" alt="${esc(title)}">
   <div class="tour-visuals-side">
    <img src="/site/images/${t.id==='walk'?'castelo-640.webp':t.id==='shared'?'pena-640.webp':'Cabo%20da%20Roca-640.webp'}" loading="lazy" decoding="async" width="640" height="420" alt="${esc(({en:t.id==='walk'?'Moorish Castle views from Sintra':t.id==='shared'?'Sintra landscape':'Cabo da Roca on the Atlantic coast',es:t.id==='walk'?'Vistas del Castillo de los Moros':t.id==='shared'?'Paisaje de Sintra':'Cabo da Roca y la costa atlántica',pt:t.id==='walk'?'Vista do Castelo dos Mouros':t.id==='shared'?'Paisagem de Sintra':'Cabo da Roca e a costa atlântica'})[lang()])}">
    <img src="/site/images/${t.id==='walk'?'sintra-pastries-480.webp':'cascais-640.webp'}" loading="lazy" decoding="async" width="640" height="420" alt="${esc(({en:t.id==='walk'?'Traditional Sintra pastries':'Cascais coast',es:t.id==='walk'?'Dulces típicos de Sintra':'Costa de Cascais',pt:t.id==='walk'?'Doçaria tradicional de Sintra':'Costa de Cascais'})[lang()])}">
-  </div></div><div class="dialog-body"><section class="tour-detail"><p class="eyebrow dark">${t.hours} ${esc(x.hours)} · ${t.id==='private'?3:t.minGuests}–${t.maxGuests} ${esc(x.limit)}</p><${document.body.dataset.tour?'h1':'h2'} id="tour-title" tabindex="-1">${esc(title)}</${document.body.dataset.tour?'h1':'h2'}><p>${esc(tourText(t,'summary'))}</p><p class="tour-keyline tour-keyline-detail">${esc(x.cardHighlights[TOURS.indexOf(t)])}</p><div class="mobile-book-jump"><span class="price" data-price-tour="${t.id}">${priceBlock(t)}</span><button class="button" type="button" data-jump-booking>${esc(x.bookTour)}</button></div><details class="tour-itinerary"><summary>${esc(x.routeLabel)}</summary><ol class="route">${route.map(item=>`<li>${esc(item)}</li>`).join('')}</ol></details>${decisionBlock(t)}<div class="booking-inclusions"><div><h3>${esc(x.included)}</h3><p>${esc(x.includedTour[TOURS.indexOf(t)])}</p></div><div><h3>${esc(x.excluded)}</h3><p>${esc(({en:t.id==='walk'?'Monument tickets and other meals.':'Monument tickets and meals.',pt:t.id==='walk'?'Bilhetes de monumentos e outras refeições.':'Bilhetes de monumentos e refeições.',es:t.id==='walk'?'Entradas a monumentos y otras comidas.':'Entradas a monumentos y comidas.'})[lang()])}</p></div></div><p class="cancellation-note"><a href="/cancellation/?lang=${lang()}" target="_blank" rel="noopener">${esc(({en:"Cancellation terms",pt:"Condições de cancelamento",es:"Condiciones de cancelación"})[lang()])} ↗</a></p></section><aside id="booking" class="quick-booking bokun-booking"><h3>${esc(x.bookTour)}</h3><p>${esc(TOUR_DECISIONS[lang()].bookHint)}</p>${privateBookingHelp(t)}<div class="bokunWidget" data-src="${localizedBokunUrl(t.id)}"></div><noscript>Please enable JavaScript to book.</noscript><p class="bokun-fallback"><a href="${localizedBokunUrl(t.id)}" target="_blank" rel="noopener noreferrer">${esc(({en:"Open calendar",es:"Abrir calendario",pt:"Abrir calendário"})[lang()])} ↗</a></p></aside></div>`;dialog.querySelector('.dialog-close').setAttribute('aria-label',x.close);dialog.scrollTop=0;if(!dialog.open)dialog.showModal();if(!document.body.dataset.tour)document.body.classList.add('dialog-open');window.ACT_ANALYTICS?.track('view_item',{items:[{item_id:t.id,item_name:title}]});if(!document.body.dataset.tour)requestAnimationFrame(()=>dialog.querySelector('#tour-title')?.focus({preventScroll:true}));}
+  </div></div><div class="dialog-body"><section class="tour-detail"><p class="eyebrow dark">${t.id==='walk'?'2 h':'5 h 30 min'} · ${t.id==='private'?3:t.minGuests}–${t.maxGuests} ${esc(x.limit)}</p><${document.body.dataset.tour?'h1':'h2'} id="tour-title" tabindex="-1">${esc(title)}</${document.body.dataset.tour?'h1':'h2'}><p>${esc(tourText(t,'summary'))}</p><p class="tour-keyline tour-keyline-detail">${esc(x.cardHighlights[TOURS.indexOf(t)])}</p><div class="mobile-book-jump"><button class="button" type="button" data-jump-booking>${esc(x.bookTour)}</button></div><details class="tour-itinerary"><summary>${esc(x.routeLabel)}</summary><ol class="route">${route.map(item=>`<li>${esc(item)}</li>`).join('')}</ol></details>${decisionBlock(t)}<div class="booking-inclusions"><div><h3>${esc(x.included)}</h3><p>${esc(x.includedTour[TOURS.indexOf(t)])}</p></div><div><h3>${esc(x.excluded)}</h3><p>${esc(({en:t.id==='walk'?'Monument tickets and other meals.':'Monument tickets and meals.',pt:t.id==='walk'?'Bilhetes de monumentos e outras refeições.':'Bilhetes de monumentos e refeições.',es:t.id==='walk'?'Entradas a monumentos y otras comidas.':'Entradas a monumentos y comidas.'})[lang()])}</p></div></div><p class="cancellation-note"><a href="/cancellation/?lang=${lang()}" target="_blank" rel="noopener">${esc(({en:"Cancellation terms",pt:"Condições de cancelamento",es:"Condiciones de cancelación"})[lang()])} ↗</a></p></section><aside id="booking" class="quick-booking bokun-booking" tabindex="-1"><h2>${esc(x.bookTour)}</h2><p>${esc(TOUR_DECISIONS[lang()].bookHint)}</p>${privateBookingHelp(t)}<div class="bokunWidget" data-src="${localizedBokunUrl(t.id)}"></div><p class="bokun-fallback"><a href="${localizedBokunUrl(t.id)}" target="_blank" rel="noopener noreferrer">${esc(({en:"Open calendar",es:"Abrir calendario",pt:"Abrir calendário"})[lang()])} ↗</a></p></aside></div>`;document.querySelector('.product-heading')?.remove();const back=dialog.querySelector('.dialog-close');back.href=localePath('/')+'#tours';back.setAttribute('aria-label',({en:'Back to tours',es:'Volver a los tours',pt:'Voltar aos passeios'})[lang()]);dialog.scrollTop=0;if(!dialog.open)dialog.showModal();if(!document.body.dataset.tour)document.body.classList.add('dialog-open');window.ACT_ANALYTICS?.track('view_item',{items:[{item_id:t.id,item_name:title}]});if(!document.body.dataset.tour)requestAnimationFrame(()=>dialog.querySelector('#tour-title')?.focus({preventScroll:true}));}
 
-function setText(selector,value){const node=document.querySelector(selector);if(node)node.textContent=value;}
-function applyCopy(){const x=c();localStorage.setItem('act-lang',lang());document.querySelector('.product-heading')?.remove();document.querySelector('.header nav')?.setAttribute('aria-label',x.navLabel);document.documentElement.lang=lang()==='pt'?'pt-PT':lang();const currentTour=document.body.dataset.tour?TOURS.find(t=>t.id===document.body.dataset.tour):null;document.title=currentTour?tourText(currentTour,'title')+' | About Culture Things':SEO_HOME[lang()].title;const description=currentTour?(pathLocale()||lang()==='en'?document.querySelector('meta[name="description"]')?.content:tourText(currentTour,'summary')):SEO_HOME[lang()].description;document.querySelector('meta[name="description"]')?.setAttribute('content',description);document.querySelector('meta[property="og:description"]')?.setAttribute('content',description);document.querySelector('meta[property="og:title"]')?.setAttribute('content',document.title);document.querySelectorAll('[data-copy]').forEach(node=>{if(x[node.dataset.copy])node.textContent=x[node.dataset.copy];});setText('.skip',({en:'Skip to content',es:'Saltar al contenido',pt:'Saltar para o conteúdo',})[lang()]);setText('.direct-benefit strong',x.directTitle);setText('.direct-benefit span',x.directText);setText('.direct-benefit a',x.directCta+' →');document.querySelector('.booking-flow')?.setAttribute('aria-label',x.flowLabel);document.querySelectorAll('.booking-flow>div').forEach((node,i)=>{const pair=x.flow[i];if(pair){node.querySelector('strong').textContent=pair[0];node.querySelector('span').lastChild.textContent=pair[1];}});document.querySelector('.credential-strip')?.setAttribute('aria-label',x.directTitle);const credentialLinks=document.querySelectorAll('.credential-strip a');if(credentialLinks[1])credentialLinks[1].setAttribute('aria-label',x.google);const reviews=document.querySelector('.review-grid');if(reviews)reviews.innerHTML=x.reviews.map(([quote,by])=>`<blockquote><p>“${esc(quote)}”</p><footer>${esc(by)}</footer></blockquote>`).join('');const calendarLink=document.querySelector('[data-live-calendar]');if(calendarLink){const url=new URL(calendarLink.href);url.searchParams.set('lang',lang());calendarLink.href=url.href;}const reviewLinks=document.querySelectorAll('.review-links a');if(reviewLinks[0])reviewLinks[0].textContent=x.tripadvisor+' ↗';if(reviewLinks[1])reviewLinks[1].textContent=x.google+' ↗';const faq=document.getElementById('faq-list');if(faq)faq.innerHTML=x.faq.map(([question,answer])=>`<details><summary>${esc(question)}<span aria-hidden="true">+</span></summary><p>${esc(answer)}</p></details>`).join('');const footerLinks=document.querySelectorAll('body>footer a');const mobileCta=document.querySelector('.mobile-cta');if(mobileCta)mobileCta.textContent=x.book;languageSelect.setAttribute('aria-label',x.languageLabel);currencySelect?.setAttribute('aria-label',x.currencyLabel);const whatsapp=document.querySelector('.whatsapp-float');if(whatsapp)whatsapp.setAttribute('aria-label',x.whatsapp);document.querySelectorAll('a[href^="/terms/"],a[href^="/cancellation/"],a[href^="/privacy/"]').forEach(a=>{const i=['terms','cancellation','privacy'].indexOf(a.pathname.split('/')[1]);a.textContent=x.legal[i];a.search='?lang='+lang()});document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>a.href='https://wa.me/351968510019?text='+encodeURIComponent(x.whatsappMessage));document.querySelectorAll('a[href^="/#"],a[href^="/?lang="],a.brand[href="/"]').forEach(a=>{const original=a.getAttribute('href');const hash=original.includes('#')?'#'+original.split('#')[1]:'';a.href=localePath('/')+hash;});document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.textContent=({en:'Email',es:'Correo electrónico',pt:'Email'})[lang()];});const help=document.getElementById('rita-help');help.innerHTML=`<h2>${esc(x.help)}</h2><a href="https://wa.me/351968510019?text=${encodeURIComponent(x.whatsappMessage)}" target="_blank" rel="noopener">WhatsApp ↗</a><a href="tel:+351968510019">${esc(x.call)}</a>`;refreshPrices();window.ACT_MOBILE_COPY={navTours:x.navTours,navWhy:x.navWhy,navReviews:x.navReviews,book:x.book,language:x.languageLabel,currency:x.currencyLabel,open:x.menuOpen,close:x.menuClose};dispatchEvent(new CustomEvent('act:language-changed',{detail:window.ACT_MOBILE_COPY}));}
+function rememberLanguage(){
+  try { localStorage.setItem('act-lang',lang()); } catch {}
+}
+
+function applyCopy(){
+  const x = c();
+  rememberLanguage();
+  document.querySelector('.header nav').setAttribute('aria-label',x.navLabel);
+  document.documentElement.lang = lang()==='pt' ? 'pt-PT' : lang();
+  const currentTour = TOURS.find(t=>t.id===document.body.dataset.tour);
+  document.title = currentTour ? tourText(currentTour,'title')+' | About Culture Things' : SEO_HOME[lang()].title;
+  const description = currentTour && (pathLocale() || lang()==='en')
+    ? document.querySelector('meta[name="description"]')?.content
+    : currentTour ? tourText(currentTour,'summary') : SEO_HOME[lang()].description;
+  document.querySelector('meta[name="description"]')?.setAttribute('content',description);
+  document.querySelector('meta[property="og:description"]')?.setAttribute('content',description);
+  document.querySelector('meta[property="og:title"]')?.setAttribute('content',document.title);
+  document.querySelectorAll('[data-copy]').forEach(node=>{
+    if(x[node.dataset.copy])node.textContent=x[node.dataset.copy];
+  });
+  document.querySelector('.skip').textContent=({en:'Skip to content',es:'Saltar al contenido',pt:'Saltar para o conteúdo'})[lang()];
+  const reviews=document.querySelector('.review-grid');
+  if(reviews)reviews.innerHTML=x.reviews.map(([quote,by])=>`<blockquote><p>“${esc(quote)}”</p><footer>${esc(by)}</footer></blockquote>`).join('');
+  const calendarLink=document.querySelector('[data-live-calendar]');
+  if(calendarLink){
+    const url=new URL(calendarLink.href);
+    url.searchParams.set('lang',lang());
+    calendarLink.href=url.href;
+  }
+  const faq=document.getElementById('faq-list');
+  if(faq)faq.innerHTML=x.faq.map(([question,answer])=>`<details><summary>${esc(question)}<span aria-hidden="true">+</span></summary><p>${esc(answer)}</p></details>`).join('');
+  languageSelect.setAttribute('aria-label',x.languageLabel);
+  document.querySelectorAll('a[href^="/terms/"],a[href^="/cancellation/"],a[href^="/privacy/"]').forEach(a=>{
+    const i=['terms','cancellation','privacy'].indexOf(a.pathname.split('/')[1]);
+    a.textContent=x.legal[i];
+    a.search='?lang='+lang();
+  });
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>a.href='https://wa.me/351968510019?text='+encodeURIComponent(x.whatsappMessage));
+  document.querySelectorAll('a[href^="/#"],a[href^="/?lang="],a.brand[href="/"]').forEach(a=>{
+    a.href=localePath('/')+new URL(a.href).hash;
+  });
+  document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{
+    a.textContent=lang()==='es'?'Correo electrónico':'Email';
+  });
+  const help=document.getElementById('rita-help');
+  if(help)help.innerHTML=`<h2>${esc(x.help)}</h2><a href="https://wa.me/351968510019?text=${encodeURIComponent(x.whatsappMessage)}" target="_blank" rel="noopener">WhatsApp ↗</a><a href="tel:+351968510019">${esc(x.call)}</a>`;
+}
 
 document.addEventListener('click',event=>{
  const opener=event.target.closest('[data-open-tour]');
  if(opener){const dest={shared:'sintra-coast',private:'private-sintra',walk:'sintra-walk'}[opener.dataset.openTour];if(dest){if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();location.href=localePath('/experiences/'+dest+'/');}}}
- if(event.target.closest('.dialog-close')){if(document.body.dataset.tour)location.href=localePath('/')+'#tours';else dialog.close();}
- if(event.target.closest('[data-jump-booking]')){window.ACT_ANALYTICS?.track('booking_section_click',{tour_id:document.body.dataset.tour||'unknown'});dialog.querySelector('.bokun-booking')?.scrollIntoView({behavior:'auto',block:'start'});} if(event.target.closest('.bokun-fallback a'))window.ACT_ANALYTICS?.track('external_booking_click',{tour_id:document.body.dataset.tour||'unknown'});
+ if(event.target.closest('[data-jump-booking]')){window.ACT_ANALYTICS?.track('booking_section_click',{tour_id:document.body.dataset.tour||'unknown'});dialog.querySelector('.bokun-booking')?.scrollIntoView({behavior:'auto',block:'start'});}
 });
 dialog.addEventListener('close',()=>document.body.classList.remove('dialog-open'));
 dialog.addEventListener('click',event=>{const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();});
 
-const detected=(navigator.language||'en').slice(0,2),requested=new URLSearchParams(location.search).get('lang');
+const requested=new URLSearchParams(location.search).get('lang');
 languageSelect.value=pathLocale()||(LANGS.includes(requested)?requested:'en');
-if(currencySelect)currencySelect.value=currency;
-languageSelect.addEventListener('change',()=>{localStorage.setItem('act-lang',lang());const params=new URLSearchParams(location.search);params.delete('lang');location.assign(localePath(location.pathname)+(params.size?'?'+params.toString():'')+(location.hash||''));});
-currencySelect?.addEventListener('change',()=>{currency=currencySelect.value;localStorage.setItem('act-currency',currency);refreshPrices();});
+languageSelect.addEventListener('change',()=>{rememberLanguage();const params=new URLSearchParams(location.search);params.delete('lang');location.assign(localePath(location.pathname)+(params.size?'?'+params.toString():'')+(location.hash||''));});
 applyCopy();
 const bookingParam=document.body.dataset.tour||new URLSearchParams(location.search).get('book');
 const requestedTour=({'sintra-coast':'shared','sintra':'shared'})[bookingParam]||bookingParam;
