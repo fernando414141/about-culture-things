@@ -10,7 +10,7 @@ test('homepage renders exactly one Bókun tour catalogue',()=>{
  assert.ok(html.includes('product-list/115653'));
  assert.doesNotMatch(html,/class="tour-directory"/);
  assert.equal((html.match(/data-tour-link=/g)||[]).length,0);
- assert.ok(html.includes('web/refined.css?v=11'));
+ assert.ok(html.includes('web/refined.css?v=12'));
 });
 
 test('booking copy is translated while the redundant tour directory is removed',()=>{
@@ -24,8 +24,8 @@ test('booking copy is translated while the redundant tour directory is removed',
 test('tour detail pages use the current shared CSS and JavaScript assets',()=>{
  for(const slug of ['sintra-coast','private-sintra','sintra-walk']){
   const html=read('experiences/'+slug+'/index.html');
-  assert.ok(html.includes('web/refined.css?v=11'),slug);
-  assert.ok(html.includes('web/app.js?v=23'),slug);
+  assert.ok(html.includes('web/refined.css?v=12'),slug);
+  assert.ok(html.includes('web/app.js?v=24'),slug);
  }
 });
 
