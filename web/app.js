@@ -84,7 +84,7 @@ const TOURS=[
         "Regreso a tu alojamiento"
       ]
     },
-    "minGuests": 2,
+    "minGuests": 4,
     "maxGuests": 6,
     "startTime": "08:30",
     "listPrice": 138
@@ -156,7 +156,7 @@ const COPY={
     "toursKicker": "Choose your day",
     "toursTitle": "Sintra, your way.",
     "productListHint": "Choose a tour to see current dates, available places and prices directly from Bókun.",
-    "toursText": "Shared and private tours: 2–6 guests. Walking tour: 1–10. Check live prices in Bókun; private bookings are priced per group.",
+    "toursText": "Shared tours: 2–6 guests. Private tours: 4–6 guests. Walking tour: 1–10. Check live prices in Bókun; private bookings are priced per group.",
     "whyKicker": "Why book with us",
     "whyTitle": "A local day, without the logistics.",
     "why1Title": "Local knowledge",
@@ -248,7 +248,7 @@ const COPY={
       ],
       [
         "How many people can book?",
-        "Shared and private tours: 2–6 guests. Walking tour: 1–10. Check live prices in Bókun; private bookings are priced per group."
+        "Shared tours: 2–6 guests. Private tours: 4–6 guests. Walking tour: 1–10. Check live prices in Bókun; private bookings are priced per group."
       ],
       [
         "Which tour languages are available?",
@@ -311,7 +311,7 @@ const COPY={
     "toursKicker": "Escolha o seu dia",
     "toursTitle": "Sintra, à sua maneira.",
     "productListHint": "Escolha um tour para consultar as datas, lugares disponíveis e preços diretamente no Bókun.",
-    "toursText": "Partilhado e privado: 2–6 pessoas. A pé: 1–10. Consulte os preços no Bókun; o passeio privado tem preço por grupo.",
+    "toursText": "Partilhado: 2–6 pessoas. Privado: 4–6 pessoas. A pé: 1–10. Consulte os preços no Bókun; o passeio privado tem preço por grupo.",
     "whyKicker": "Porquê reservar connosco",
     "whyTitle": "Um dia local, sem complicações.",
     "why1Title": "Conhecimento local",
@@ -403,7 +403,7 @@ const COPY={
       ],
       [
         "Quantas pessoas podem reservar?",
-        "Partilhado e privado: 2–6 pessoas. A pé: 1–10. Consulte os preços no Bókun; o passeio privado tem preço por grupo."
+        "Partilhado: 2–6 pessoas. Privado: 4–6 pessoas. A pé: 1–10. Consulte os preços no Bókun; o passeio privado tem preço por grupo."
       ],
       [
         "Que idiomas estão disponíveis?",
@@ -466,7 +466,7 @@ const COPY={
     "toursKicker": "Elige tu día",
     "toursTitle": "Sintra, a tu manera.",
     "productListHint": "Elige un tour para consultar las fechas, plazas disponibles y precios directamente en Bókun.",
-    "toursText": "Compartido y privado: 2–6 personas. A pie: 1–10. Consulta los precios en Bókun; el tour privado tiene precio por grupo.",
+    "toursText": "Compartido: 2–6 personas. Privado: 4–6 personas. A pie: 1–10. Consulta los precios en Bókun; el tour privado tiene precio por grupo.",
     "whyKicker": "Por qué reservar con nosotros",
     "whyTitle": "Un día local, sin complicaciones.",
     "why1Title": "Conocimiento local",
@@ -558,7 +558,7 @@ const COPY={
       ],
       [
         "¿Cuántas personas pueden reservar?",
-        "Compartido y privado: 2–6 personas. A pie: 1–10. Consulta los precios en Bókun; el tour privado tiene precio por grupo."
+        "Compartido: 2–6 personas. Privado: 4–6 personas. A pie: 1–10. Consulta los precios en Bókun; el tour privado tiene precio por grupo."
       ],
       [
         "¿Qué idiomas están disponibles?",
@@ -610,7 +610,7 @@ const TOUR_DECISIONS={
  en:{
   heading:"Before you book",
   trust:"Read genuine guest reviews on Tripadvisor",
-  private:["Exclusive guide and vehicle for your group","Pickup and return at your accommodation","6-hour tour · 2–6 guests"],
+  private:["Exclusive guide and vehicle for your group","Pickup and return at your accommodation","6-hour tour · 4–6 guests"],
   shared:["Small shared group · up to 6 guests","Meet at the designated location in Lisbon","6-hour tour · Sintra, Cabo da Roca and Cascais"],
   walk:["2-hour guided walk in historic Sintra","Two tastings included: queijada and travesseiro","Meet at Sintra Town Hall · 1–10 guests"],
   notices:{
@@ -624,7 +624,7 @@ const TOUR_DECISIONS={
  es:{
   heading:"Antes de reservar",
   trust:"Lee opiniones auténticas en Tripadvisor",
-  private:["Guía y vehículo exclusivos para tu grupo","Recogida y regreso a tu alojamiento","Tour de 6 horas · 2–6 personas"],
+  private:["Guía y vehículo exclusivos para tu grupo","Recogida y regreso a tu alojamiento","Tour de 6 horas · 4–6 personas"],
   shared:["Grupo compartido reducido · hasta 6 personas","Encuentro en el punto indicado de Lisboa","Tour de 6 horas · Sintra, Cabo da Roca y Cascais"],
   walk:["Visita guiada de 2 horas por Sintra","Dos degustaciones incluidas: queijada y travesseiro","Encuentro en el Ayuntamiento de Sintra · 1–10 personas"],
   notices:{
@@ -638,7 +638,7 @@ const TOUR_DECISIONS={
  pt:{
   heading:"Antes de reservar",
   trust:"Leia avaliações autênticas no Tripadvisor",
-  private:["Guia e veículo exclusivos para o seu grupo","Recolha e regresso ao alojamento","Passeio de 6 horas · 2–6 pessoas"],
+  private:["Guia e veículo exclusivos para o seu grupo","Recolha e regresso ao alojamento","Passeio de 6 horas · 4–6 pessoas"],
   shared:["Grupo partilhado reduzido · até 6 pessoas","Encontro no local indicado em Lisboa","Passeio de 6 horas · Sintra, Cabo da Roca e Cascais"],
   walk:["Visita guiada de 2 horas pelo centro histórico de Sintra","Duas degustações incluídas: queijada e travesseiro","Encontro na Câmara Municipal de Sintra · 1–10 pessoas"],
   notices:{
@@ -685,6 +685,15 @@ const SEO_HOME={
 const tourText=(tour,key)=>tour[key]?.[lang()]||tour[key]?.en||'';
 const money=(price,unit=currency)=>(unit==='USD'?'≈ ':'')+new Intl.NumberFormat(lang()==='pt'?'pt-PT':lang(),{style:'currency',currency:unit}).format(price*(unit==='USD'?exchange.rate:1));
 const otherMoney=price=>money(price,currency==='EUR'?'USD':'EUR');
+function privateBookingHelp(t){
+ if(t.id!=='private')return '';
+ const copy={
+  en:['Select 4–6 guests in the booking calendar. If you cannot select your preferred date, please ask Rita to check availability.','Ask Rita about a date','Hello Rita, I would like to check availability for a private Sintra tour. Date: ; Number of guests: '],
+  es:['Selecciona entre 4 y 6 personas en el calendario. Si no puedes elegir tu fecha, consulta la disponibilidad con Rita.','Consultar una fecha con Rita','Hola Rita, quisiera consultar disponibilidad para un tour privado por Sintra. Fecha: ; Número de personas: '],
+  pt:['Selecione entre 4 e 6 pessoas no calendário. Se não conseguir escolher a sua data, confirme a disponibilidade com a Rita.','Consultar uma data com a Rita','Olá Rita, gostaria de confirmar a disponibilidade para um tour privado em Sintra. Data: ; Número de pessoas: ']
+ }[lang()];
+ return '<p>'+esc(copy[0])+'</p><p><a href="https://wa.me/351968510019?text='+encodeURIComponent(copy[2])+'" target="_blank" rel="noopener noreferrer">'+esc(copy[1])+' ↗</a></p>';
+}
 function priceBlock(t){return '<span class="bokun-price-prompt">'+esc(({en:'See live price and availability',pt:'Ver preço e disponibilidade',es:'Ver precio y disponibilidad'})[lang()])+'</span>';}
 function refreshPrices(){renderTours();document.querySelectorAll('[data-price-tour]').forEach(n=>{const t=TOURS.find(t=>t.id===n.dataset.priceTour);if(t)n.innerHTML=priceBlock(t);});const note=document.getElementById('fx-note');if(note)note.textContent='';}
 
@@ -706,7 +715,7 @@ async function openTour(id){const t=TOURS.find(item=>item.id===id);if(!t)return;
   <div class="tour-visuals-side">
    <img src="/site/images/${t.id==='walk'?'castelo-640.webp':t.id==='shared'?'pena-640.webp':'Cabo%20da%20Roca-640.webp'}" loading="lazy" decoding="async" width="640" height="420" alt="${esc(({en:t.id==='walk'?'Moorish Castle views from Sintra':t.id==='shared'?'Sintra landscape':'Cabo da Roca on the Atlantic coast',es:t.id==='walk'?'Vistas del Castillo de los Moros':t.id==='shared'?'Paisaje de Sintra':'Cabo da Roca y la costa atlántica',pt:t.id==='walk'?'Vista do Castelo dos Mouros':t.id==='shared'?'Paisagem de Sintra':'Cabo da Roca e a costa atlântica'})[lang()])}">
    <img src="/site/images/${t.id==='walk'?'sintra-pastries-480.webp':'cascais-640.webp'}" loading="lazy" decoding="async" width="640" height="420" alt="${esc(({en:t.id==='walk'?'Traditional Sintra pastries':'Cascais coast',es:t.id==='walk'?'Dulces típicos de Sintra':'Costa de Cascais',pt:t.id==='walk'?'Doçaria tradicional de Sintra':'Costa de Cascais'})[lang()])}">
-  </div></div><div class="dialog-body"><section class="tour-detail"><p class="eyebrow dark">${t.hours} ${esc(x.hours)} · ${t.minGuests}–${t.maxGuests} ${esc(x.limit)}</p><${document.body.dataset.tour?'h1':'h2'} id="tour-title" tabindex="-1">${esc(title)}</${document.body.dataset.tour?'h1':'h2'}><p>${esc(tourText(t,'summary'))}</p><p class="tour-keyline tour-keyline-detail">${esc(x.cardHighlights[TOURS.indexOf(t)])}</p><div class="mobile-book-jump"><span class="price" data-price-tour="${t.id}">${priceBlock(t)}</span><button class="button" type="button" data-jump-booking>${esc(x.bookTour)}</button></div><h3>${esc(x.routeLabel)}</h3><ol class="route">${route.map(item=>`<li>${esc(item)}</li>`).join('')}</ol>${decisionBlock(t)}<div class="booking-inclusions"><div><h3>${esc(x.included)}</h3><p>${esc(x.includedTour[TOURS.indexOf(t)])}</p></div><div><h3>${esc(x.excluded)}</h3><p>${esc(({en:t.id==='walk'?'Monument tickets and other meals.':'Monument tickets and meals.',pt:t.id==='walk'?'Bilhetes de monumentos e outras refeições.':'Bilhetes de monumentos e refeições.',es:t.id==='walk'?'Entradas a monumentos y otras comidas.':'Entradas a monumentos y comidas.'})[lang()])}</p></div></div><p class="cancellation-note"><a href="/cancellation/?lang=${lang()}" target="_blank" rel="noopener">${esc(({en:"Cancellation terms",pt:"Condições de cancelamento",es:"Condiciones de cancelación"})[lang()])} ↗</a></p></section><aside id="booking" class="quick-booking bokun-booking"><h3>${esc(x.bookTour)}</h3><p>${esc(TOUR_DECISIONS[lang()].bookHint)}</p><p class="booking-review-link"><a href="${TRIPADVISOR_REVIEWS}" target="_blank" rel="noopener noreferrer">${esc(TOUR_DECISIONS[lang()].trust)}</a></p><div class="bokunWidget" data-src="${localizedBokunUrl(t.id)}"></div><noscript>Please enable JavaScript to book.</noscript><p class="bokun-fallback"><a href="${localizedBokunUrl(t.id)}" target="_blank" rel="noopener noreferrer">${esc(({en:"Open booking in new tab",es:"Abrir reserva en otra pestaña",pt:"Abrir reserva noutra janela"})[lang()])} ↗</a></p></aside></div>`;dialog.querySelector('.dialog-close').setAttribute('aria-label',x.close);dialog.scrollTop=0;if(!dialog.open)dialog.showModal();if(!document.body.dataset.tour)document.body.classList.add('dialog-open');window.ACT_ANALYTICS?.track('view_item',{items:[{item_id:t.id,item_name:title}]});if(!document.body.dataset.tour)requestAnimationFrame(()=>dialog.querySelector('#tour-title')?.focus({preventScroll:true}));}
+  </div></div><div class="dialog-body"><section class="tour-detail"><p class="eyebrow dark">${t.hours} ${esc(x.hours)} · ${t.minGuests}–${t.maxGuests} ${esc(x.limit)}</p><${document.body.dataset.tour?'h1':'h2'} id="tour-title" tabindex="-1">${esc(title)}</${document.body.dataset.tour?'h1':'h2'}><p>${esc(tourText(t,'summary'))}</p><p class="tour-keyline tour-keyline-detail">${esc(x.cardHighlights[TOURS.indexOf(t)])}</p><div class="mobile-book-jump"><span class="price" data-price-tour="${t.id}">${priceBlock(t)}</span><button class="button" type="button" data-jump-booking>${esc(x.bookTour)}</button></div><h3>${esc(x.routeLabel)}</h3><ol class="route">${route.map(item=>`<li>${esc(item)}</li>`).join('')}</ol>${decisionBlock(t)}<div class="booking-inclusions"><div><h3>${esc(x.included)}</h3><p>${esc(x.includedTour[TOURS.indexOf(t)])}</p></div><div><h3>${esc(x.excluded)}</h3><p>${esc(({en:t.id==='walk'?'Monument tickets and other meals.':'Monument tickets and meals.',pt:t.id==='walk'?'Bilhetes de monumentos e outras refeições.':'Bilhetes de monumentos e refeições.',es:t.id==='walk'?'Entradas a monumentos y otras comidas.':'Entradas a monumentos y comidas.'})[lang()])}</p></div></div><p class="cancellation-note"><a href="/cancellation/?lang=${lang()}" target="_blank" rel="noopener">${esc(({en:"Cancellation terms",pt:"Condições de cancelamento",es:"Condiciones de cancelación"})[lang()])} ↗</a></p></section><aside id="booking" class="quick-booking bokun-booking"><h3>${esc(x.bookTour)}</h3><p>${esc(TOUR_DECISIONS[lang()].bookHint)}</p><p class="booking-review-link"><a href="${TRIPADVISOR_REVIEWS}" target="_blank" rel="noopener noreferrer">${esc(TOUR_DECISIONS[lang()].trust)}</a></p><div class="bokunWidget" data-src="${localizedBokunUrl(t.id)}"></div><noscript>Please enable JavaScript to book.</noscript><p class="bokun-fallback"><a href="${localizedBokunUrl(t.id)}" target="_blank" rel="noopener noreferrer">${esc(({en:"Open booking in new tab",es:"Abrir reserva en otra pestaña",pt:"Abrir reserva noutra janela"})[lang()])} ↗</a></p>${privateBookingHelp(t)}</aside></div>`;dialog.querySelector('.dialog-close').setAttribute('aria-label',x.close);dialog.scrollTop=0;if(!dialog.open)dialog.showModal();if(!document.body.dataset.tour)document.body.classList.add('dialog-open');window.ACT_ANALYTICS?.track('view_item',{items:[{item_id:t.id,item_name:title}]});if(!document.body.dataset.tour)requestAnimationFrame(()=>dialog.querySelector('#tour-title')?.focus({preventScroll:true}));}
 
 function setText(selector,value){const node=document.querySelector(selector);if(node)node.textContent=value;}
 function applyCopy(){const x=c();localStorage.setItem('act-lang',lang());document.querySelector('.product-heading')?.remove();document.querySelector('.header nav')?.setAttribute('aria-label',x.navLabel);document.documentElement.lang=lang()==='pt'?'pt-PT':lang();const currentTour=document.body.dataset.tour?TOURS.find(t=>t.id===document.body.dataset.tour):null;document.title=currentTour?tourText(currentTour,'title')+' | About Culture Things':SEO_HOME[lang()].title;const description=currentTour?(pathLocale()||lang()==='en'?document.querySelector('meta[name="description"]')?.content:tourText(currentTour,'summary')):SEO_HOME[lang()].description;document.querySelector('meta[name="description"]')?.setAttribute('content',description);document.querySelector('meta[property="og:description"]')?.setAttribute('content',description);document.querySelector('meta[property="og:title"]')?.setAttribute('content',document.title);document.querySelectorAll('[data-copy]').forEach(node=>{if(x[node.dataset.copy])node.textContent=x[node.dataset.copy];});setText('.skip',({en:'Skip to content',es:'Saltar al contenido',pt:'Saltar para o conteúdo',})[lang()]);setText('.direct-benefit strong',x.directTitle);setText('.direct-benefit span',x.directText);setText('.direct-benefit a',x.directCta+' →');document.querySelector('.booking-flow')?.setAttribute('aria-label',x.flowLabel);document.querySelectorAll('.booking-flow>div').forEach((node,i)=>{const pair=x.flow[i];if(pair){node.querySelector('strong').textContent=pair[0];node.querySelector('span').lastChild.textContent=pair[1];}});document.querySelector('.credential-strip')?.setAttribute('aria-label',x.directTitle);const credentialLinks=document.querySelectorAll('.credential-strip a');if(credentialLinks[1])credentialLinks[1].setAttribute('aria-label',x.google);const reviews=document.querySelector('.review-grid');if(reviews)reviews.innerHTML=x.reviews.map(([quote,by])=>`<blockquote><p>“${esc(quote)}”</p><footer>${esc(by)}</footer></blockquote>`).join('');const calendarLink=document.querySelector('[data-live-calendar]');if(calendarLink){const url=new URL(calendarLink.href);url.searchParams.set('lang',lang());calendarLink.href=url.href;}const reviewLinks=document.querySelectorAll('.review-links a');if(reviewLinks[0])reviewLinks[0].textContent=x.tripadvisor+' ↗';if(reviewLinks[1])reviewLinks[1].textContent=x.google+' ↗';const faq=document.getElementById('faq-list');if(faq)faq.innerHTML=x.faq.map(([question,answer])=>`<details><summary>${esc(question)}<span aria-hidden="true">+</span></summary><p>${esc(answer)}</p></details>`).join('');const footerLinks=document.querySelectorAll('body>footer a');const mobileCta=document.querySelector('.mobile-cta');if(mobileCta)mobileCta.textContent=x.book;languageSelect.setAttribute('aria-label',x.languageLabel);currencySelect?.setAttribute('aria-label',x.currencyLabel);const whatsapp=document.querySelector('.whatsapp-float');if(whatsapp)whatsapp.setAttribute('aria-label',x.whatsapp);document.querySelectorAll('a[href^="/terms/"],a[href^="/cancellation/"],a[href^="/privacy/"]').forEach(a=>{const i=['terms','cancellation','privacy'].indexOf(a.pathname.split('/')[1]);a.textContent=x.legal[i];a.search='?lang='+lang()});document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>a.href='https://wa.me/351968510019?text='+encodeURIComponent(x.whatsappMessage));document.querySelectorAll('a[href^="/#"],a[href^="/?lang="],a.brand[href="/"]').forEach(a=>{const original=a.getAttribute('href');const hash=original.includes('#')?'#'+original.split('#')[1]:'';a.href=localePath('/')+hash;});document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.textContent=({en:'Email',es:'Correo electrónico',pt:'Email'})[lang()];});const help=document.getElementById('rita-help');help.innerHTML=`<h2>${esc(x.help)}</h2><a href="https://wa.me/351968510019?text=${encodeURIComponent(x.whatsappMessage)}" target="_blank" rel="noopener">WhatsApp ↗</a><a href="tel:+351968510019">${esc(x.call)}</a>`;refreshPrices();window.ACT_MOBILE_COPY={navTours:x.navTours,navWhy:x.navWhy,navReviews:x.navReviews,book:x.book,language:x.languageLabel,currency:x.currencyLabel,open:x.menuOpen,close:x.menuClose};dispatchEvent(new CustomEvent('act:language-changed',{detail:window.ACT_MOBILE_COPY}));}
