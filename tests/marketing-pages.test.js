@@ -138,3 +138,15 @@ test('private tour travel-window minimum is consistent across the localized home
  }
  assert.match(read('web/app.js'),/From 9 February to 21 March 2027, a minimum of 4 guests applies/);
 });
+
+
+test('localized homepages keep secondary navigation compact and private capacity consistent',()=>{
+ for(const prefix of ['', 'es/', 'pt/']){
+  const html=read(prefix+'index.html');
+  assert.doesNotMatch(html,/<p class="booking-review-link">|<div class="review-links">/);
+  assert.match(html,/<details class="footer-directory">/);
+  assert.match(html,/<section class="section travel-guides"><details>/);
+  assert.doesNotMatch(html,/(?:Private tours:|Privado:) 4–6/);
+  assert.match(html,/(?:Private tours:|Privado:) 3–6/);
+ }
+});
