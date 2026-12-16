@@ -88,3 +88,6 @@ body[data-tour] .tour-visuals-side img{width:100%;height:100%;min-height:0;objec
 
 /* Booking stays directly accessible within the mobile tour-page navigation. */
 @media(max-width:1100px){.mobile-drawer .mobile-drawer-book{justify-content:center;min-height:50px;margin-top:16px;padding:12px 20px;border:0;border-radius:3px;background:var(--green);color:#fff;font:600 15px/1.4 var(--sans);text-align:center}}
+
+/* Travel guides and booking reassurance */
+.booking-review-link{font-size:14px;line-height:1.55;margin:10px 0}.booking-review-link a,.travel-guides a{color:inherit;text-decoration:underline;text-underline-offset:3px}.travel-guides ul{display:grid;gap:12px;padding-left:22px}.travel-guide{max-width:780px;margin:0 auto;padding:clamp(24px,6vw,72px);line-height:1.7}.travel-guide h1{font:400 clamp(36px,6vw,58px)/1.1 var(--serif);margin:18px 0}.travel-guide h2{margin-top:32px}.travel-guide a:not(.button){text-decoration:underline;text-underline-offset:3px}.travel-guide .button{margin:12px 0;white-space:normal}.travel-guide nav{display:flex;flex-wrap:wrap;gap:16px}@media(max-width:760px){.mobile-book-jump{flex-wrap:wrap;gap:10px}.mobile-book-jump .button{width:100%;min-height:48px;white-space:normal}.tour-bottom .button{min-height:48px;white-space:normal}.booking-review-link a{display:inline-block;padding-block:6px}}

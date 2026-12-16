@@ -22,3 +22,8 @@ Bókun is the source of truth for live prices, currency, dates, minimum particip
 - [English](https://aboutculturethings.com/)
 - [Português](https://aboutculturethings.com/pt/)
 - [Español](https://aboutculturethings.com/es/)
+
+## Travel planning guides
+- [Sintra day trip from Lisbon: planning guide](https://aboutculturethings.com/guides/sintra-day-trip/)
+- [Cascais from Lisbon: a visitor’s guide](https://aboutculturethings.com/guides/cascais-day-trip/)
+- [Cabo da Roca from Lisbon: visitor guide](https://aboutculturethings.com/guides/cabo-da-roca/)
