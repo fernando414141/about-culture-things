@@ -150,3 +150,12 @@ test('localized homepages keep secondary navigation compact and private capacity
   assert.match(html,/(?:Private tours:|Privado:) 3–6/);
  }
 });
+
+
+test('tour details keep the itinerary expandable and the booking widget accessible',()=>{
+ const js=read('web/app.js');
+ assert.match(js,/<details class="tour-itinerary"><summary>/);
+ assert.match(js,/id="booking" class="quick-booking bokun-booking"/);
+ assert.match(js,/data-jump-booking/);
+ for(const value of ['Choose a date and number of guests.','Elige fecha y número de personas.','Escolha a data e o número de pessoas.'])assert.ok(js.includes(value));
+});
