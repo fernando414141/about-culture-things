@@ -16,9 +16,9 @@
     es: {title:'Cookies de análisis',text:'Con tu permiso, usamos Google Analytics para comprender las visitas y reservas. El análisis opcional permanece desactivado hasta que aceptes.',accept:'Aceptar análisis',reject:'Rechazar análisis',settings:'Configurar cookies',privacy:'Política de privacidad'}
   };
   var marketingCopy = {
-    en:{title:'Cookie preferences',text:'Choose whether to allow Google Analytics (website usage) and Meta Pixel (advertising and booking measurement). Both are optional. Rejecting does not affect booking.',analytics:'Analytics (Google)',marketing:'Marketing (Meta)',accept:'Accept all',reject:'Reject all',save:'Save preferences'},
-    pt:{title:'Preferências de cookies',text:'Escolha se autoriza o Google Analytics (utilização do site) e o Meta Pixel (medição de publicidade e reservas). Ambos são opcionais. Recusar não afeta as reservas.',analytics:'Análise (Google)',marketing:'Marketing (Meta)',accept:'Aceitar tudo',reject:'Rejeitar tudo',save:'Guardar preferências'},
-    es:{title:'Preferencias de cookies',text:'Elige si autorizas Google Analytics (uso de la web) y Meta Pixel (medición de publicidad y reservas). Ambos son opcionales. Rechazar no afecta a las reservas.',analytics:'Análisis (Google)',marketing:'Marketing (Meta)',accept:'Aceptar todo',reject:'Rechazar todo',save:'Guardar preferencias'}
+    en:{title:'Cookie preferences',text:'We use optional Google Analytics and Meta Pixel cookies to measure visits and advertising. Your choice does not affect booking.',analytics:'Analytics (Google)',marketing:'Marketing (Meta)',accept:'Accept all',reject:'Reject all',save:'Save preferences'},
+    pt:{title:'Preferências de cookies',text:'Usamos cookies opcionais do Google Analytics e Meta Pixel para medir visitas e publicidade. A sua escolha não afeta as reservas.',analytics:'Análise (Google)',marketing:'Marketing (Meta)',accept:'Aceitar tudo',reject:'Rejeitar tudo',save:'Guardar preferências'},
+    es:{title:'Preferencias de cookies',text:'Usamos cookies opcionales de Google Analytics y Meta Pixel para medir visitas y publicidad. Tu elección no afecta a las reservas.',analytics:'Análisis (Google)',marketing:'Marketing (Meta)',accept:'Aceptar todo',reject:'Rechazar todo',save:'Guardar preferencias'}
   };
   function marketingChoice() {
     try { return localStorage.getItem(MARKETING_KEY); } catch (_) { return null; }
@@ -194,7 +194,7 @@
     document.body.appendChild(banner);
   }
   function addSettingsLink() {
-    var footer = document.querySelector('footer');
+    var footer = document.querySelector('body > footer') || document.querySelector('footer');
     if (!footer || footer.querySelector('[data-cookie-settings]')) return;
     var button = document.createElement('button');
     button.type = 'button';
