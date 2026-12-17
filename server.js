@@ -15,9 +15,10 @@ app.use((req,res,next)=>{
 });
 for(const {source,destination,statusCode,has} of require('./vercel.json').redirects){
  if(has)continue;
- app.get([source,source+'/index.html'],(req,res)=>res.redirect(statusCode,destination));
+ app.get(source,(req,res)=>res.redirect(statusCode,destination));
 }
 const {minDate,validDate}=require('./lib/booking');
+
 // Keep local and hosted execution on the same validated handlers.
 app.post('/api/stripe-webhook',require('./api/stripe-webhook'));
 app.use(express.json({limit:'50kb'}));

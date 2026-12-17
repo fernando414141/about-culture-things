@@ -32,3 +32,11 @@ test('historical availability requires authorization for reads and changes', asy
     delete process.env.ADMIN_AVAILABILITY_TOKEN;
   }
 });
+
+test('legacy tour redirects cover bare, directory and index URLs', async () => {
+  for (const suffix of ['', '/', '/index.html']) {
+    const response = await get('/experiences/essential-sintra' + suffix, {redirect: 'manual'});
+    assert.equal(response.status, 301);
+    assert.equal(response.headers.get('location'), '/experiences/sintra-coast/');
+  }
+});

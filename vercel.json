@@ -57,7 +57,7 @@
       "has": [
         {
           "type": "host",
-          "value": "www\\.aboutculturethings\\.com"
+          "value": "www.aboutculturethings.com"
         }
       ],
       "destination": "https://aboutculturethings.com/:path*",
@@ -69,7 +69,27 @@
       "statusCode": 301
     },
     {
+      "source": "/experiences/arrabida-wine/",
+      "destination": "/#tours",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/arrabida-wine/index.html",
+      "destination": "/#tours",
+      "statusCode": 301
+    },
+    {
       "source": "/experiences/essential-sintra",
+      "destination": "/experiences/sintra-coast/",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/essential-sintra/",
+      "destination": "/experiences/sintra-coast/",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/essential-sintra/index.html",
       "destination": "/experiences/sintra-coast/",
       "statusCode": 301
     },
@@ -79,7 +99,27 @@
       "statusCode": 301
     },
     {
+      "source": "/experiences/fatima-nazare-obidos/",
+      "destination": "/#tours",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/fatima-nazare-obidos/index.html",
+      "destination": "/#tours",
+      "statusCode": 301
+    },
+    {
       "source": "/experiences/lisbon-walk",
+      "destination": "/#tours",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/lisbon-walk/",
+      "destination": "/#tours",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/lisbon-walk/index.html",
       "destination": "/#tours",
       "statusCode": 301
     }
