@@ -34,3 +34,12 @@ function copyDirectory(relativePath) {
 fs.rmSync(output, { recursive: true, force: true });
 for (const page of pages) copy(page);
 for (const directory of directories) copyDirectory(directory);
+
+// Keep the current static release until the authenticated catalogue is explicitly enabled.
+if(require('../lib/bokun-catalogue').enabled()){
+ for(const prefix of ['', 'pt/', 'es/']){
+  fs.rmSync(path.join(output,prefix+'index.html'),{force:true});
+  fs.rmSync(path.join(output,prefix+'experiences'),{recursive:true,force:true});
+ }
+ fs.rmSync(path.join(output,'sitemap.xml'),{force:true});
+}

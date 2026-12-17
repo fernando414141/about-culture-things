@@ -1,0 +1,27 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {load,project,signedHeaders,route}=require('../lib/bokun-catalogue');
+const {renderHome,renderTour,renderSitemap}=require('../lib/catalogue-pages');
+const sample={id:12345,published:true,title:'Tour <b>name</b>',description:'<p>First line</p><p>Second</p><script>bad()</script>',excerpt:'Short summary',durationHours:2,durationMinutes:30,photos:[{originalUrl:'https://cdn.bokun.io/photo.jpg',width:900,height:600}],included:'Guide',excluded:'Tickets',agendaItems:[{title:'Second',index:2},{title:'First',index:1}]};
+test('signing uses the official date and HMAC-SHA1 convention',()=>{
+ const h=signedHeaders('/activity.json/search?lang=EN&currency=ISK','de235a6a15c340b6b1e1cb5f3687d04a','23e2c7da7f7048e5b46f96bc91324800',new Date('2013-11-09T14:33:46Z'));
+ assert.equal(h['X-Bokun-Date'],'2013-11-09 14:33:46');assert.equal(h['X-Bokun-AccessKey'],'de235a6a15c340b6b1e1cb5f3687d04a');assert.ok(h['X-Bokun-Signature']);
+});
+test('catalogue contains only owned, activated, sellable products; supports additions and removals',async()=>{
+ const call=async path=>path.includes('experiences/ids')?[12345,45678]:path.includes('active-ids')?{suppliers:[{supplierId:5,activityIds:[12345,98765]}]}:{...sample};
+ const result=await load('en',call);assert.deepEqual(result.map(p=>p.id),[12345]);assert.equal(result[0].minutes,150);
+ const empty=await load('en',async path=>path.includes('experiences/ids')?[]:{suppliers:[]});assert.deepEqual(empty,[]);
+});
+test('malformed upstream data is not treated as an empty catalogue',async()=>{
+ await assert.rejects(load('en',async()=>({})));
+});
+test('native pages render new products with localized canonical, calendar, escaped content and sitemap',()=>{
+ const p=project(sample);assert.equal(p.title,'Tour name');assert.doesNotMatch(p.description,/bad\(\)/);assert.equal(p.itinerary[0].title,'First');
+ for(const lang of ['en','pt','es']){
+ const home=renderHome(lang,[p]);assert.equal((home.match(/data-open-tour="/g)||[]).length,1);assert.ok(home.includes(route(p.id,lang)));
+ const tour=renderTour(lang,p);assert.ok(tour.includes('experience-calendar/12345?lang='+lang));assert.ok(tour.includes('href="https://aboutculturethings.com'+route(p.id,lang)+'"'));assert.ok(tour.includes('cdn.bokun.io/photo.jpg'));assert.match(tour,/class="tour-gallery"/);assert.doesNotMatch(tour,/bad\(\)/);
+ }
+ assert.ok(renderSitemap([p]).includes(route(p.id,'pt')));assert.doesNotMatch(renderSitemap([p]),/\/experiences\/sintra-coast\//);
+ assert.equal((renderHome('en',[]).match(/data-open-tour="/g)||[]).length,0);
+});

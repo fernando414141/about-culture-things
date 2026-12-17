@@ -28,6 +28,16 @@ app.all('/api/availability',require('./api/availability'));
 app.all('/api/exchange-rate',require('./api/exchange-rate'));
 app.all('/api/health',require('./api/health'));
 app.get('/api/bookings/:ref',(req,res)=>{req.query.ref=req.params.ref;return require('./api/bookings/[ref]')(req,res)});
+app.all('/api/bokun-catalogue',require('./api/bokun-catalogue'));
+if(require('./lib/bokun-catalogue').enabled()){
+ const cataloguePage=require('./api/bokun-catalogue');
+ for(const lang of ['en','pt','es']){
+  const prefix=lang==='en'?'':'/'+lang;
+  app.get(prefix+'/',(req,res)=>{req.query={view:'home',lang};return cataloguePage(req,res)});
+  app.get(prefix+'/experiences/:slug',(req,res)=>{req.query={view:'tour',lang,slug:req.params.slug};return cataloguePage(req,res)});
+ }
+ app.get('/sitemap.xml',(req,res)=>{req.query={view:'sitemap',lang:'en'};return cataloguePage(req,res)});
+}
 app.use('/api',(req,res)=>res.status(404).json({error:'Not found.'}));
 // Publish only web assets, never backend source or booking records.
 for(const dir of ['es','pt','guides','web','site','template','experiences','terms','privacy','cancellation','thank-you','admin','test'])app.use('/'+dir,express.static(path.join(__dirname,dir),{dotfiles:'deny',cacheControl:dir!=='thank-you'}));

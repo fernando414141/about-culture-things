@@ -123,5 +123,52 @@
       "destination": "/#tours",
       "statusCode": 301
     }
+  ],
+  "functions": {
+    "api/bokun-catalogue.js": {
+      "includeFiles": "**/{index.html,sitemap.xml}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/bokun-catalogue?view=sitemap"
+    },
+    {
+      "source": "/",
+      "destination": "/api/bokun-catalogue?view=home&lang=en"
+    },
+    {
+      "source": "/experiences/:slug",
+      "destination": "/api/bokun-catalogue?view=tour&lang=en&slug=:slug"
+    },
+    {
+      "source": "/experiences/:slug/",
+      "destination": "/api/bokun-catalogue?view=tour&lang=en&slug=:slug"
+    },
+    {
+      "source": "/pt/",
+      "destination": "/api/bokun-catalogue?view=home&lang=pt"
+    },
+    {
+      "source": "/pt/experiences/:slug",
+      "destination": "/api/bokun-catalogue?view=tour&lang=pt&slug=:slug"
+    },
+    {
+      "source": "/pt/experiences/:slug/",
+      "destination": "/api/bokun-catalogue?view=tour&lang=pt&slug=:slug"
+    },
+    {
+      "source": "/es/",
+      "destination": "/api/bokun-catalogue?view=home&lang=es"
+    },
+    {
+      "source": "/es/experiences/:slug",
+      "destination": "/api/bokun-catalogue?view=tour&lang=es&slug=:slug"
+    },
+    {
+      "source": "/es/experiences/:slug/",
+      "destination": "/api/bokun-catalogue?view=tour&lang=es&slug=:slug"
+    }
   ]
 }
