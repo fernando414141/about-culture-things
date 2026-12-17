@@ -75,3 +75,20 @@ test('AI summaries list the three published tours and defer live conditions to B
     assert.match(copy, /Bókun is the source of truth/);
   }
 });
+
+
+test('tour content is visible before checkout and direct contact exists on each locale', () => {
+  for (const prefix of Object.values(locales)) {
+    const home = read(prefix + 'index.html');
+    assert.match(home, /<h1 id="hero-title">(?:Discover|Descubra|Descubre) Portugal<\/h1>/);
+    assert.match(home, /class="primary-nav"/);
+    assert.match(home, /class="act-whatsapp" href="https:\/\/wa\.me\/351968510019/);
+    for (const slug of Object.keys(tours)) {
+      const html = read(prefix + 'experiences/' + slug + '/index.html');
+      assert.ok(html.indexOf('class="tour-gallery"') < html.indexOf('id="booking"'));
+      assert.match(html, /class="tour-facts"/);
+      assert.match(html, /class="act-whatsapp"/);
+      assert.match(html, /class="credits"/);
+    }
+  }
+});
