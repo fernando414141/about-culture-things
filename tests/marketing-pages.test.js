@@ -92,3 +92,14 @@ test('tour content is visible before checkout and direct contact exists on each 
     }
   }
 });
+
+
+test('tour layout puts the booking beside details at desktop widths and avoids duplicate credits', () => {
+  const css = read('web/visitor.css');
+  assert.match(css, /@media\(min-width:1000px\)[\s\S]*?\.experience #main\{display:grid;grid-template-columns:/);
+  for (const prefix of Object.values(locales)) for (const slug of Object.keys(tours)) {
+    const html = read(prefix + 'experiences/' + slug + '/index.html');
+    assert.equal((html.match(/<details class="credits">/g)||[]).length,1);
+    assert.match(html,/visitor\.css\?v=3/);
+  }
+});

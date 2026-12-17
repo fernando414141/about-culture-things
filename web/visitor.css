@@ -171,3 +171,24 @@ html{scroll-padding-top:calc(5.5rem + env(safe-area-inset-top))}
 @media(min-width:760px){.tour-gallery img,.tour-gallery img:first-child:nth-last-child(3){height:clamp(170px,23vw,310px);aspect-ratio:auto}}
 @media(max-width:380px){.masthead{padding-inline:1rem}.primary-nav{gap:.25rem}.language summary{padding-inline:.25rem}}
 .experience .booking{padding-bottom:3rem}
+
+/* Tour details and the live calendar share the first screen on desktop. */
+.experience #main{width:min(calc(100% - var(--gutter)*2),74rem);margin-inline:auto;padding-block:clamp(2rem,4vw,3.5rem) 3rem}
+.experience #main>.wrap{width:100%;margin-inline:0;min-width:0}
+.experience .experience-copy{padding-top:0}
+.experience h1{font-size:clamp(2.5rem,5vw,4.35rem)}
+.experience .booking{padding:0;margin:1.75rem 0 0}
+.experience .booking h2{font-size:clamp(1.7rem,2.4vw,2.3rem)}
+.experience .booking>p{margin-top:.45rem}
+.experience [data-calendar]{min-width:0;margin-top:.75rem}
+.experience [data-calendar] iframe{display:block;width:100%;max-width:100%}
+.experience .tour-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+.experience .tour-gallery img{height:auto;aspect-ratio:3/2}
+.experience .tour-gallery img:first-child:nth-last-child(3){grid-column:1/-1;height:auto;aspect-ratio:16/9}
+@media(min-width:1000px){
+  .experience #main{display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,400px);gap:clamp(1.5rem,4vw,3rem);align-items:start}
+  .experience .booking{margin:0;position:relative}
+  .experience .tour-facts{margin-top:1.25rem}
+}
+@media(max-width:999px){.experience .booking{max-width:34rem;margin-inline:auto!important}.experience .experience-copy{max-width:100%}}
+.experience .credits{grid-column:1/-1}
