@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'dist');
 const pages = [
   'index.html', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'ai.txt',
-  'llms.txt', 'favicon.png', 'apple-touch-icon.png',
+  'llms.txt', 'favicon.png', 'apple-touch-icon.png', 'site/hero.mp4', 'site/hero-mobile.mp4',
   'site/fonts/dmsans-OFL.txt', 'site/fonts/newsreader-OFL.txt',
 ];
 const directories = [

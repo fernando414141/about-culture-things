@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
   <meta name="google-site-verification" content="xKE3fsxV2mVmz-cxZVE0PLdVZNK7FY2NG63xPQdXAz0" />
-  <meta charset="utf-8"><script>(function(){try{var p=new URLSearchParams(location.search).get('lang');var m=location.pathname.match(/^\/(es|pt)(?:\/|$)/);var l=m?m[1]:['en','es','pt'].includes(p)?p:'en';document.documentElement.lang=l==='pt'?'pt-PT':l;}catch(e){}})();</script>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; script-src 'self' https://widgets.bokun.io https://static.bokun.io https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.bokun.io https://*.bokun.tools https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; connect-src 'self' https://*.bokun.io https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; frame-src https://widgets.bokun.io; form-action 'self'">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <meta name="theme-color" content="#163f35">
@@ -23,59 +24,98 @@
   <meta property="og:url" content="https://aboutculturethings.com/es/">
   <meta property="og:image" content="https://aboutculturethings.com/site/images/sintra-pena-960.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/web/fonts.css?v=1">
-  <link rel="stylesheet" href="/web/styles.css?v=3">
-  <link rel="stylesheet" href="/web/refined.css?v=15">
-  <link rel="stylesheet" href="/web/analytics.css?v=3">
-  <link rel="preconnect" href="https://widgets.bokun.io" crossorigin>
-  <script type="text/javascript" src="https://widgets.bokun.io/assets/javascripts/apps/build/BokunWidgetsLoader.js?bookingChannelUUID=0ad24c27-4662-4b4a-84b5-529459e1edd9" defer></script>
+  <link rel="stylesheet" href="/web/fonts.css?v=2">
+  <link rel="stylesheet" href="/web/analytics.css?v=4">
+  <link rel="stylesheet" href="/web/visitor.css?v=1">
 </head>
-<body>
-  <a class="skip" href="#main">Saltar al contenido</a>
-  <header class="header">
-    <a class="brand" href="#top">About Culture Things</a>
-    <nav aria-label="Navegación principal"><a href="#tours" data-copy="navTours">Tours</a><a href="#reviews" data-copy="navReviews">Opiniones</a><a href="#faq" data-copy="navFAQ">Preguntas frecuentes</a></nav>
-    <div class="header-actions"><select id="language" aria-label="Idioma"><option value="en">EN</option><option value="pt">PT</option><option value="es" selected>ES</option></select><a class="button small" href="#tours" data-copy="book">Reservar</a></div>
+<body class="visitor landing" data-tour="">
+  <a class="skip" href="#main">Ir al contenido</a>
+  <header class="masthead">
+    <a class="wordmark" href="/es/">About Culture Things</a>
+    <details class="language">
+      <summary aria-label="Idioma"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg>ES</summary>
+      <div><a href="/" hreflang="en" lang="en">English</a><a href="/pt/" hreflang="pt-PT" lang="pt-PT">Português</a><a href="/es/" hreflang="es" lang="es" aria-current="page">Español</a></div>
+    </details>
   </header>
 
-  <main id="main">
-  <section class="hero" id="top">
-    <img class="hero-photo" src="/site/images/hero-960.webp" srcset="/site/images/hero-640.webp 640w, /site/images/hero-960.webp 960w" sizes="100vw" alt="" fetchpriority="high">
-    <div class="hero-overlay"></div>
-    <div class="hero-copy"><h1 data-copy="heroTitle">Descubre Sintra y la costa atlántica.</h1><p data-copy="heroText">Tours privados, en grupos reducidos y a pie con guía local.</p><div class="hero-actions"><a class="button light" href="#tours" data-copy="explore">Elegir tour</a></div></div>
-  </section>
-
-    <section class="section tours" id="tours">
-      <div class="section-head"><h2 data-copy="toursTitle">Tours en Sintra</h2></div>
-      <!-- Bókun is the catalogue source of truth: products are managed in Product List 115653. -->
-      <p class="bokun-product-list-hint" data-copy="productListHint">Elige un tour para ver fechas y precios.</p>
-      <details class="private-calendar-help"><summary>Tour privado · 3–6 personas</summary><p>Mínimo de 4 personas del 9 de febrero al 21 de marzo de 2027, sujeto a disponibilidad. Cerrado del 17 de febrero al 18 de marzo de 2027, ambos inclusive. <a data-open-tour="private" href="/es/experiences/private-sintra/">Reservas y ayuda para el tour privado.</a></p></details>
-      <div class="bokunWidget bokun-product-list" data-src="https://widgets.bokun.io/online-sales/0ad24c27-4662-4b4a-84b5-529459e1edd9/product-list/115653"></div>
-      <script>(function(){var w=document.querySelector(".bokun-product-list");var language=(document.documentElement.lang||"en").slice(0,2).toLowerCase();if(!["en","pt","es"].includes(language))language="en";w.dataset.src+="?lang="+encodeURIComponent(language);})();</script>
-      <p class="bokun-fallback"><a data-live-calendar data-copy="liveCalendar" href="https://widgets.bokun.io/online-sales/0ad24c27-4662-4b4a-84b5-529459e1edd9/product-list/115653" target="_blank" rel="noopener noreferrer">Abrir calendario</a> ↗</p>
-      <noscript><p><a href="https://widgets.bokun.io/online-sales/0ad24c27-4662-4b4a-84b5-529459e1edd9/product-list/115653">Enable JavaScript to see tours and book online.</a></p><p>Tour details: <a href="/es/experiences/sintra-coast/">Small-group tour</a> · <a href="/es/experiences/private-sintra/">Private tour</a> · <a href="/es/experiences/sintra-walk/">Sintra walking tour</a>.</p></noscript>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-media" src="/site/images/sintra-video-960.webp" srcset="/site/images/sintra-video-640.webp 640w, /site/images/sintra-video-960.webp 960w" sizes="100vw" alt="" width="960" height="540" fetchpriority="high">
+      <video class="hero-media hero-video" data-src="/site/hero.mp4" data-mobile-src="/site/hero-mobile.mp4" autoplay muted loop playsinline preload="none" aria-hidden="true" hidden></video>
+      <div class="hero-copy"><h1 id="hero-title">Descubre Sintra</h1><a class="button light" href="#tours">Ver tours</a></div>
+      <button class="video-toggle" type="button" data-play="Reproducir vídeo" data-pause="Pausar vídeo" aria-label="Reproducir vídeo" hidden>
+        <svg data-icon="pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></svg>
+        <svg data-icon="play" aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></svg>
+      </button>
     </section>
 
-    <section class="section reviews" id="reviews">
-      <div class="section-head"><h2 data-copy="reviewsTitle">Opiniones de viajeros</h2></div>
-      <!-- Company-wide Tripadvisor profile: 53 reviews, 5.0/5, checked 2026-12-01. -->
-      <p style="font-size:16px;margin:0 0 24px"><a data-copy="rating" href="https://www.tripadvisor.co.uk/Attraction_Review-g189158-d28016472-Reviews-About_Culture_Things-Lisbon_Lisbon_District_Central_Portugal.html" target="_blank" rel="noopener noreferrer">5,0/5 · 53 opiniones de Tripadvisor (1 dic. 2026)</a></p>
-      <div class="review-grid"><blockquote><p>“Amable, experta e hizo que todo fuera tranquilo y personal.”</p><footer>Jose M. · Tripadvisor</footer></blockquote><blockquote><p>“Rita hizo que todo el día fuera muy cómodo y agradable para nuestra familia.”</p><footer>Kristina P. · Tripadvisor</footer></blockquote><blockquote><p>“Fue lo mejor del viaje: flexible, apasionada y llena de conocimiento local.”</p><footer>Visitante de Tripadvisor</footer></blockquote></div>
-      
+    <section class="band tours" id="tours" aria-labelledby="tour-heading">
+      <div class="wrap"><h2 id="tour-heading">Tours</h2>
+      <ul class="tour-grid" role="list">
+        <li><article class="tour-card">
+          <img src="/site/images/sintra-pena-480.webp" srcset="/site/images/sintra-pena-480.webp 480w, /site/images/sintra-pena-960.webp 960w" sizes="(min-width: 1280px) 360px, (min-width: 760px) 28vw, 90vw" alt="" width="480" height="320" loading="lazy" decoding="async">
+          <h3>Sintra en grupo reducido</h3>
+          <p>Una excursión guiada desde Lisboa a Sintra, Cabo da Roca y Cascais.</p>
+          <a class="button" href="/es/experiences/sintra-coast/#booking" data-open-tour="1333724" aria-label="Fechas y reserva · Sintra en grupo reducido">Fechas y reserva</a>
+        </article></li>
+        <li><article class="tour-card">
+          <img src="/site/images/cascais-640.webp" alt="" width="480" height="320" loading="lazy" decoding="async">
+          <h3>Tour privado por Sintra</h3>
+          <p>Sintra, Cabo da Roca y Cascais con guía local y vehículo para tu grupo.</p>
+          <a class="button" href="/es/experiences/private-sintra/#booking" data-open-tour="1333723" aria-label="Fechas y reserva · Tour privado por Sintra">Fechas y reserva</a>
+        </article></li>
+        <li><article class="tour-card">
+          <img src="/site/images/sintra-pastries-480.webp" srcset="/site/images/sintra-pastries-480.webp 480w, /site/images/sintra-pastries-960.webp 960w" sizes="(min-width: 1280px) 360px, (min-width: 760px) 28vw, 90vw" alt="" width="480" height="320" loading="lazy" decoding="async">
+          <h3>Paseo por Sintra</h3>
+          <p>Recorre el centro histórico de Sintra a pie y prueba las queijadas y los travesseiros.</p>
+          <a class="button" href="/es/experiences/sintra-walk/#booking" data-open-tour="1333725" aria-label="Fechas y reserva · Paseo por Sintra">Fechas y reserva</a>
+        </article></li>
+      </ul></div>
     </section>
 
-    <section class="section travel-guides"><details><summary>Guías de viaje en inglés</summary><ul><li><a href="/guides/sintra-day-trip/">Sintra day trip from Lisbon: planning guide</a></li><li><a href="/guides/cascais-day-trip/">Cascais from Lisbon: a visitor’s guide</a></li><li><a href="/guides/cabo-da-roca/">Cabo da Roca from Lisbon: visitor guide</a></li></ul></details></section><section class="section faq" id="faq"><div class="section-head"><h2 id="why" data-copy="faqTitle">Lo que debes saber antes de reservar</h2></div><div id="faq-list" class="faq-list"><details><summary>¿Están incluidas las entradas a monumentos?<span aria-hidden="true">+</span></summary><p>No. Las entradas y comidas no están incluidas salvo indicación expresa.</p></details><details><summary>¿Dónde comienza el tour?<span aria-hidden="true">+</span></summary><p>Encuentro en Lisboa para el compartido, recogida en tu alojamiento para el privado y encuentro en el centro de Sintra para el recorrido a pie.</p></details><details><summary>¿Cuántas personas pueden reservar?<span aria-hidden="true">+</span></summary><p>Compartido: 2–6 personas. Privado: 3–6 personas (mínimo 4 del 9 de febrero al 21 de marzo de 2027). A pie: 1–10. Consulta precios en Bókun; el privado tiene precio por grupo.</p></details><details><summary>¿Qué idiomas están disponibles?<span aria-hidden="true">+</span></summary><p>Los tours compartidos y privados están disponibles en inglés, español o portugués. El recorrido a pie está disponible en inglés o español.</p></details><details><summary>¿Cuál es la política de cancelación?<span aria-hidden="true">+</span></summary><p>Cancela al menos 48 horas antes para recibir el reembolso total.</p></details></div></section>
-    <section id="rita-help" class="section rita-help"></section>
+    <section class="band reviews" id="reviews">
+      <div class="wrap">
+        <h2>Opiniones de viajeros</h2>
+        <div>
+          <figure class="guest-quote" lang="en">
+            <blockquote><p>“She was friendly, knowledgeable and made everything feel relaxed and personal.”</p></blockquote>
+            <figcaption>Jose M. · Tripadvisor</figcaption>
+          </figure>
+          <a href="https://www.tripadvisor.co.uk/Attraction_Review-g189158-d28016472-Reviews-About_Culture_Things-Lisbon_Lisbon_District_Central_Portugal.html">Leer opiniones en Tripadvisor</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="faq">
+      <div class="wrap essentials"><h2>Antes de reservar</h2>
+      <div class="questions">
+        <details><summary>¿Dónde puedo consultar precios y disponibilidad?</summary><p>Abre el tour para consultar fechas, precios y condiciones de reserva antes de pagar.</p></details>
+        <details><summary>¿Dónde quedamos?</summary><p>Consulta el punto de encuentro o los detalles de recogida de tu tour al reservar.</p></details>
+        <details><summary>¿En qué idioma será mi tour?</summary><p>Al reservar, elige entre los idiomas de guía disponibles para tu tour.</p></details>
+        <details><summary>Guías de viaje en inglés</summary><ul lang="en"><li><a href="/guides/sintra-day-trip/">Sintra</a></li><li><a href="/guides/cascais-day-trip/">Cascais</a></li><li><a href="/guides/cabo-da-roca/">Cabo da Roca</a></li></ul></details>
+      </div></div>
+    </section>
   </main>
 
-  <footer><div><a class="brand" href="#top">About Culture Things</a><p data-copy="footerText">Experiencias con guía local en Portugal.</p><p class="legal-id">RNAAT Nº 726/2024</p></div><div><a href="/terms/?lang=es">Condiciones</a><a href="/cancellation/?lang=es">Cancelación</a><a href="/privacy/?lang=es">Privacidad</a><a href="mailto:aboutculturethings@gmail.com">Email</a><a href="https://wa.me/351968510019" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/aboutculturethings/" target="_blank" rel="noopener">Instagram</a></div><details class="footer-directory"><summary>Más sobre los tours</summary><div class="site-detail-links" aria-label="Conocé nuestros tours"><a data-open-tour="shared" href="/es/experiences/sintra-coast/">Sintra, Cabo da Roca y Cascais — Tour compartido</a><a data-open-tour="private" href="/es/experiences/private-sintra/">Sintra, Cabo da Roca y Cascais — Tour privado</a><a data-open-tour="walk" href="/es/experiences/sintra-walk/">Sintra a Pie — Historia, Dulces y Cultura</a></div></details><details class="footer-directory"><summary>Idiomas</summary><div class="site-language-links" aria-label="Idiomas del sitio"><a lang="en" hreflang="en" href="/">English</a><a lang="es" hreflang="es" href="/es/" aria-current="page">Español</a><a lang="pt-PT" hreflang="pt-PT" href="/pt/">Português</a></div></details><p class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Pena_Palace,_Sintra,_Portugal_-_Tourists_enjoying_panoramic_views_(55256853190).jpg">© Michael Gaylard</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · WebP · <a href="https://commons.wikimedia.org/wiki/File:Travesseiro_de_Sintra_and_Queijada_de_Sintra_bakery_pastries_in_Sintra,_Portugal_(55139884975).jpg">© Philip Mallis</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · WebP</p><small>© 2026 About Culture Things · Portugal</small></footer>
-
-  <dialog id="tour-dialog" aria-labelledby="tour-title"><button class="dialog-close" aria-label="Cerrar">×</button><div id="dialog-content"></div></dialog>
-
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":["Organization","TravelAgency"],"name":"About Culture Things","url":"https://aboutculturethings.com/","logo":"https://aboutculturethings.com/favicon.png","description":"Reserva tours en grupos pequeños o privados por Sintra, Cabo da Roca y Cascais con guía local. Consulta la disponibilidad y reserva directamente. También visitas a pie por Sintra.","@id":"https://aboutculturethings.com/#organization","email":"aboutculturethings@gmail.com","telephone":"+351968510019","identifier":{"@type":"PropertyValue","propertyID":"RNAAT","value":"726/2024"},"areaServed":["Sintra","Lisbon","Cascais"],"sameAs":["https://www.tripadvisor.co.uk/Attraction_Review-g189158-d28016472-Reviews-About_Culture_Things-Lisbon_Lisbon_District_Central_Portugal.html","https://www.instagram.com/aboutculturethings/"]}</script>
-
-  <script src="/web/analytics.js?v=7"></script>
-  <script src="/web/app.js?v=30"></script>
-  <script src="/web/mobile.js?v=9"></script>
+  <footer class="site-footer">
+    <div class="wrap footer-content">
+      <div><p class="wordmark">About Culture Things</p><p><a class="registration" href="https://rnt.turismodeportugal.pt/RNT/RNAAT.aspx?nr=726%2F2024">RNAAT 726/2024</a></p></div>
+      <div class="footer-links">
+        <a href="mailto:aboutculturethings@gmail.com">Escribir a Rita</a>
+        <a href="/terms/?lang=es">Condiciones</a>
+        <a href="/cancellation/?lang=es">Cancelación</a>
+        <a href="/privacy/?lang=es">Privacidad</a>
+        <a href="https://www.livroreclamacoes.pt/" lang="pt-PT">Livro de Reclamações Eletrónico</a>
+        <span data-cookie-slot></span>
+      </div>
+      <details class="credits"><summary>Créditos fotográficos</summary><ul>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Pena_Palace,_Sintra,_Portugal_-_Tourists_enjoying_panoramic_views_(55256853190).jpg">Michael Gaylard</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · WebP</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Travesseiro_de_Sintra_and_Queijada_de_Sintra_bakery_pastries_in_Sintra,_Portugal_(55139884975).jpg">Philip Mallis</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · WebP</li>
+      </ul></details>
+    </div>
+  </footer>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"About Culture Things","url":"https://aboutculturethings.com/","logo":"https://aboutculturethings.com/favicon.png","description":"Reserva tours en grupos pequeños o privados por Sintra, Cabo da Roca y Cascais con guía local. Consulta la disponibilidad y reserva directamente. También visitas a pie por Sintra.","@id":"https://aboutculturethings.com/#organization","email":"aboutculturethings@gmail.com","identifier":{"@type":"PropertyValue","propertyID":"RNAAT","value":"726/2024"},"areaServed":["Sintra","Lisbon","Cascais"],"sameAs":["https://www.tripadvisor.co.uk/Attraction_Review-g189158-d28016472-Reviews-About_Culture_Things-Lisbon_Lisbon_District_Central_Portugal.html"]}</script>
+  <script src="/web/analytics.js?v=8" defer></script>
+  <script src="/web/visitor.js?v=1" defer></script>
 </body>
 </html>

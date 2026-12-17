@@ -10,10 +10,18 @@ Changes: resized and converted to WebP. These image derivatives retain CC BY-SA 
 
 # Pena Palace photography
 
-`sintra-pena-480.webp`, `sintra-pena-960.webp`, `sintra-pena-1440.webp`: Michael Gaylard, “Pena Palace, Sintra, Portugal - Tourists enjoying panoramic views”, 26 April 2026.
+`sintra-pena-480.webp` and `sintra-pena-960.webp`: Michael Gaylard, “Pena Palace, Sintra, Portugal - Tourists enjoying panoramic views”, 26 April 2026.
 
 Source: https://commons.wikimedia.org/wiki/File:Pena_Palace,_Sintra,_Portugal_-_Tourists_enjoying_panoramic_views_(55256853190).jpg
 
 License: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 
 Changes: resized and converted to WebP. Visible attribution appears in the site footer.
+
+# Hero video and still
+
+Mylo Kaye, “Snapshots from Lisbon”, Pexels video 12890902.
+Source: https://www.pexels.com/video/snapshots-from-lisbon-12890902/
+License: https://www.pexels.com/license/
+
+Site versions are resized and compressed, with a portrait crop for mobile, no audio, and a WebP still from the same footage.

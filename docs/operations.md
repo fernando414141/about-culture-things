@@ -1,25 +1,31 @@
-# Booking operations — Bókun
+# Booking operations
 
-## Current website
+The public site links to three indexable tour pages. Each tour loads its individual Bókun calendar and falls back to the same hosted calendar if the embed fails. Prices, availability, participant limits, pickup, guide languages and booking conditions come from Bókun. Product List 115653 remains an account-side catalogue and can be verified at its Bókun URL.
 
-- The homepage uses Bókun Product List `115653` as the only visible catalogue.
-- Products: private tour `1333723`, small-group tour `1333724`, walking tour `1333725`.
-- Manage tour descriptions, translations, current prices, capacity, dates, cutoff times, pickup and cancellations **in Bókun**. Its live booking widgets handle selection and payment.
-- The website supports English, European Portuguese and Spanish via the `lang` parameter on each Bókun widget. Translate product content separately in Bókun.
-- The three `/experiences/` pages explain inclusions and provide Bókun calendars. Keep website statements consistent with the corresponding live product.
-- Never use the legacy server catalogue in `lib/booking.js` or `/api/tours` to infer current Bókun prices or availability.
+| Tour | Bókun product | Product code | Booking page |
+| --- | --- | --- | --- |
+| Small group | 1333724 | 5490558P1 | `/experiences/sintra-coast/` |
+| Private | 1333723 | 5490558P4 | `/experiences/private-sintra/` |
+| Walking | 1333725 | 5490558P5 | `/experiences/sintra-walk/` |
 
-## Retired Stripe checkout
+The Spanish and Portuguese equivalents use the same IDs and pass `lang=es` or `lang=pt` to Bókun. Guide languages are a separate product configuration.
 
-- `/api/create-checkout-session` returns HTTP 410 by default to prevent new direct Stripe reservations with outdated prices and unsynchronised capacity.
-- The code is retained temporarily for tests and migration. `LEGACY_CHECKOUT_ENABLED=true` deliberately reopens it; **do not set this in production**.
-- Existing Stripe payment confirmation, webhook and thank-you handling remain in place so previous paid bookings can still be verified and serviced.
-- `/api/create-test-checkout-session` only accepts Stripe test keys and never creates live reservations.
-- `/admin/` and `/api/availability` are historical Stripe tools. Their blocks **do not** synchronize to Bókun and must not be used for current tour availability.
+## Bókun verification
 
-## Verification
+- The public catalogue contained the three mapped products on 17 December 2026. Individual calendar checks reached the date and participant selectors. Sample dates for P1 and P4 worked without selecting a time. P5 exposed 09:30 and required two guests on a tested date, while the initial selector displayed one.
+- The previous private-tour notice said it was closed from 17 February to 18 March 2027. The public calendar allowed checkout to proceed for four guests on 20 February 2027 and disabled it for three. Confirm the intended closures and capacity with Rita before changing availability in Bókun.
+- Check current pricing tiers, group minimums and maximums, guide languages, meeting and pickup information, inclusions, and cancellation terms in the booking channel. Review the checkout questions and remove unnecessary identity fields there.
+- Configure [Google Things to do](https://docs.bokun.io/en/articles/350-how-to-connect-with-google-things-to-do?q=domains) using the existing unique tour URLs. Check the three product mappings and payment channel in the dashboard.
+- The site tracks page views, tour selection, calendar readiness and fallback handoff under the applicable consent. Confirm purchase and checkout tracking in Bókun and the analytics accounts. Keep purchase events tied to confirmed Bókun bookings. Check the booking channel for duplicate Google Analytics, GTM or Meta integrations. On the site, Google and Meta load only after their respective opt-ins. The Bókun widget loads as part of booking and can make its own requests.
 
-- Run `npm test` before publishing; Vercel also uses it as the build command.
-- Check EN/ES/PT, mobile and desktop, the Bókun Product List and the three detailed booking calendars.
-- Confirm new bookings and cancellations in Bókun; do not test with live card charges.
-- The iframe and product descriptions are maintained in Bókun, not GitHub, and require a separate operational check.
+## Historical Stripe operations
+
+- Production returns HTTP 410 for new direct Stripe bookings. `LEGACY_CHECKOUT_ENABLED=true` is for controlled migration testing.
+- Existing payment confirmation, signed webhook handling and booking lookup remain available for historical bookings. Checkout creation uses Stripe idempotency keys, and webhook retries skip payment confirmations already marked sent. Concurrent deliveries across workers, and mail delivery followed by a failed Stripe metadata update, can still duplicate a confirmation email.
+- The test checkout endpoint requires Stripe test keys. Administrative availability reads and writes require the private access key. Historical date blocks do not affect Bókun.
+
+## Release verification
+
+Run `npm run build` and check all three languages, use the public Bókun calendars up to date and participant selection, test an unavailable widget, and verify consent accepted, rejected and withdrawn. Use a vendor sandbox or recorded event to validate a confirmed purchase. The production domain is served over HTTPS with HSTS by Vercel. Review production build status, headers, analytics and the three calendars following a release.
+
+The original video was located in Git and encoded from the supplied HD source. The [asset credits](../site/images/ATTRIBUTION.md) record the source and Pexels license. Wikimedia photo credits remain visible for the two licensed images.

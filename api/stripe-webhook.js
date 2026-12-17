@@ -1,6 +1,16 @@
 const {stripe,verifiedPayment,bookingFromSession,sendConfirmation}=require('../lib/booking');
-module.exports.config={api:{bodyParser:false}};
-async function rawBody(req){const chunks=[];for await(const chunk of req)chunks.push(Buffer.isBuffer(chunk)?chunk:Buffer.from(chunk));return Buffer.concat(chunks)}
+const MAX_WEBHOOK_BYTES=512*1024;
+async function rawBody(req){
+ const chunks=[];
+ let size=0;
+ for await(const chunk of req){
+  const buffer=Buffer.isBuffer(chunk)?chunk:Buffer.from(chunk);
+  size+=buffer.length;
+  if(size>MAX_WEBHOOK_BYTES)throw new RangeError('Webhook body too large');
+  chunks.push(buffer);
+ }
+ return Buffer.concat(chunks,size);
+}
 module.exports=async function handler(req,res){
  if(req.method!=='POST')return res.status(405).send('Method not allowed');
  if(!stripe||!process.env.STRIPE_WEBHOOK_SECRET)return res.status(503).send('Webhook is not configured');
@@ -20,3 +30,5 @@ module.exports=async function handler(req,res){
   return res.status(200).json({received:true});
  }catch(error){console.error('Confirmation delivery failed:',error.name);return res.status(500).send('Confirmation delivery will be retried')}
 };
+
+module.exports.config={api:{bodyParser:false}};
