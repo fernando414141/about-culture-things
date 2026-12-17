@@ -25,3 +25,16 @@ test('native pages render new products with localized canonical, calendar, escap
  assert.ok(renderSitemap([p]).includes(route(p.id,'pt')));assert.doesNotMatch(renderSitemap([p]),/\/experiences\/sintra-coast\//);
  assert.equal((renderHome('en',[]).match(/data-open-tour="/g)||[]).length,0);
 });
+
+test('destinations group automatically from Bókun without duplicating products',()=>{
+ const first=project({...sample,location:{city:'Sintra'}});
+ const second=project({...sample,id:12346,location:{city:'Lisboa'}});
+ const third=project({...sample,id:12347,location:{city:'sintra'}});
+ assert.equal(first.city,'Sintra');
+ assert.doesNotMatch(renderHome('en',[first]),/class="destination-group"/);
+ const grouped=renderHome('pt',[first,second,third]);
+ assert.equal((grouped.match(/class="destination-group"/g)||[]).length,2);
+ assert.equal((grouped.match(/data-open-tour="/g)||[]).length,3);
+ assert.match(grouped,/<h3 class="destination-title">Lisboa<\/h3>/);
+ assert.match(grouped,/<h3 class="destination-title">Sintra<\/h3>/);
+});

@@ -192,3 +192,8 @@ html{scroll-padding-top:calc(5.5rem + env(safe-area-inset-top))}
 }
 @media(max-width:999px){.experience .booking{max-width:34rem;margin-inline:auto!important}.experience .experience-copy{max-width:100%}}
 .experience .credits{grid-column:1/-1}
+
+/* Bókun destinations appear only when the catalogue spans multiple locations. */
+.destination-group{margin-top:2rem}
+.destination-title{font:400 clamp(1.7rem,3vw,2.2rem)/1.2 var(--serif)}
+.destination-group .tour-card h4{font:400 clamp(1.3rem,2vw,1.7rem)/1.2 var(--serif);margin:0}
