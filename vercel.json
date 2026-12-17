@@ -53,14 +53,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/:path(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.aboutculturethings.com"
         }
       ],
-      "destination": "https://aboutculturethings.com/:path*",
+      "destination": "https://aboutculturethings.com/:path",
       "statusCode": 301
     },
     {
