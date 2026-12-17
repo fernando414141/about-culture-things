@@ -21,7 +21,7 @@ test('each homepage links to exactly three indexable tours without loading a sec
     for (const [index, [slug, id]] of Object.entries(tours).entries()) {
       const [, card] = cards[index];
       assert.equal((card.match(/<a /g) || []).length, 1);
-      assert.ok(card.includes(`href="/${prefix}experiences/${slug}/#booking" data-open-tour="${id}"`));
+      assert.ok(card.includes(`href="/${prefix}experiences/${slug}/" data-open-tour="${id}"`));
     }
     assert.doesNotMatch(html, /BokunWidgetsLoader|product-list|private-calendar-help|Tripadvisor reviews \(/);
     assert.ok(html.includes('data-src="/site/hero.mp4" data-mobile-src="/site/hero-mobile.mp4" autoplay muted loop playsinline preload="none"'));

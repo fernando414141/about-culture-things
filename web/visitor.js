@@ -26,6 +26,12 @@ if (switcher) {
   } catch (_) {}
 }
 
+const masthead = document.querySelector('.landing .masthead');
+if (masthead) {
+  const updateHeader = () => masthead.classList.toggle('is-scrolled', window.scrollY > 24);
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+}
 const video = document.querySelector('.hero-video');
 if (video) {
   const button = document.querySelector('.video-toggle');
@@ -41,7 +47,8 @@ if (video) {
     if (!video.src) {
       video.hidden = false;
       video.muted = true;
-      video.src = portrait.matches ? video.dataset.mobileSrc : video.dataset.src;
+      const slowConnection = ['slow-2g', '2g', '3g'].includes(navigator.connection?.effectiveType);
+      video.src = portrait.matches && (slowConnection || window.devicePixelRatio <= 1) ? video.dataset.mobileSrc : video.dataset.src;
     }
     video.play().catch(() => {});
   }
