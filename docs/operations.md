@@ -29,3 +29,7 @@ The Spanish and Portuguese equivalents use the same IDs and pass `lang=es` or `l
 Run `npm run build` and check all three languages, use the public Bókun calendars up to date and participant selection, test an unavailable widget, and verify consent accepted, rejected and withdrawn. Use a vendor sandbox or recorded event to validate a confirmed purchase. The production domain is served over HTTPS with HSTS by Vercel. Review production build status, headers, analytics and the three calendars following a release.
 
 The original video was located in Git and encoded from the supplied HD source. The [asset credits](../site/images/ATTRIBUTION.md) record the source and Pexels license. Wikimedia photo credits remain visible for the two licensed images.
+
+## Visitor layout follow-up
+
+The three localized homepages now link to the tour details before the calendar; Bókun IDs and fallback URLs are unchanged. The larger historical hero is restored; its exact resolution/codec and visual crop still require a device/media inspection. Private capacity and seasonal dates are intentionally not hardcoded because earlier copy and live calendar results conflict. Verify these in Bókun. WhatsApp uses the previously published direct number, without embedding a third-party widget, on public marketing, guide and legal pages.

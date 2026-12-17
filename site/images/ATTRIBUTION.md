@@ -25,3 +25,5 @@ Source: https://www.pexels.com/video/snapshots-from-lisbon-12890902/
 License: https://www.pexels.com/license/
 
 Site versions are resized and compressed, with a portrait crop for mobile, no audio, and a WebP still from the same footage.
+
+The larger historical hero file was restored from Git commit af95f5fc146d656d9d7b640fda3b0de4f57c9718; the portrait derivative remains available on constrained mobile connections. The same Wikimedia attributions are visible on relevant tour pages as well as homepages. The restored walking photograph was previously published in the project; confirm its original source and rights in the media library.

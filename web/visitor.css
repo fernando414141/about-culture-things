@@ -166,3 +166,8 @@ html{scroll-padding-top:calc(5.5rem + env(safe-area-inset-top))}
 .act-whatsapp:hover,.act-whatsapp:focus-visible{background:#285247;outline:2px solid #a7874c;outline-offset:3px}
 .site-footer{padding-bottom:calc(5rem + env(safe-area-inset-bottom))}
 @media(max-width:759px){.act-whatsapp{width:46px;height:46px;right:max(.65rem,env(safe-area-inset-right));bottom:max(.65rem,env(safe-area-inset-bottom))}}
+
+/* Keep the gallery aligned and reserve room beside checkout on larger displays. */
+@media(min-width:760px){.tour-gallery img,.tour-gallery img:first-child:nth-last-child(3){height:clamp(170px,23vw,310px);aspect-ratio:auto}}
+@media(max-width:380px){.masthead{padding-inline:1rem}.primary-nav{gap:.25rem}.language summary{padding-inline:.25rem}}
+.experience .booking{padding-bottom:3rem}

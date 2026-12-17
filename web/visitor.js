@@ -81,6 +81,7 @@ if (video) {
   navigator.connection?.addEventListener('change', visibilityChanged);
   document.addEventListener('visibilitychange', visibilityChanged);
   window.addEventListener('load', () => {
+    if (!('IntersectionObserver' in window)) { play(); return; }
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       visibilityChanged();
@@ -145,10 +146,13 @@ if (calendar) {
     document.head.append(loader);
   }
 
+  if (!('IntersectionObserver' in window)) loadCalendar();
+  else {
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     observer.disconnect();
     loadCalendar();
   }, { rootMargin: '240px' });
   observer.observe(document.getElementById('booking'));
+  }
 }

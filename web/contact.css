@@ -1,0 +1,5 @@
+.act-whatsapp{position:fixed;z-index:15;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));display:grid;place-items:center;width:52px;height:52px;border:1px solid #faf8f2;border-radius:50%;background:#163a30;color:#faf8f2;box-shadow:0 2px 8px #10271d26;text-decoration:none}
+.act-whatsapp svg{width:26px;height:26px;display:block}
+.act-whatsapp:hover,.act-whatsapp:focus-visible{background:#285247;outline:2px solid #a7874c;outline-offset:3px}
+.site-footer{padding-bottom:calc(5rem + env(safe-area-inset-bottom))}
+@media(max-width:759px){.act-whatsapp{width:46px;height:46px;right:max(.65rem,env(safe-area-inset-right));bottom:max(.65rem,env(safe-area-inset-bottom))}}
