@@ -38,3 +38,8 @@ test('destinations group automatically from Bókun without duplicating products'
  assert.match(grouped,/<h3 class="destination-title">Lisboa<\/h3>/);
  assert.match(grouped,/<h3 class="destination-title">Sintra<\/h3>/);
 });
+
+test('one unpublished product does not block the rest of the live catalogue',async()=>{
+ const call=async path=>path.includes('experiences/ids')?[12345,45678]:path.includes('active-ids')?{suppliers:[{supplierId:5,activityIds:[12345,45678]}]}:path.includes('/45678?')?{...sample,id:45678,published:false}:{...sample};
+ assert.deepEqual((await load('en',call)).map(p=>p.id),[12345]);
+});
