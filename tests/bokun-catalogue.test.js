@@ -32,9 +32,11 @@ test('destinations group automatically from Bókun without duplicating products'
  const third=project({...sample,id:12347,location:{city:'sintra'}});
  assert.equal(first.city,'Sintra');
  assert.doesNotMatch(renderHome('en',[first]),/class="destination-group"/);
- const grouped=renderHome('pt',[first,second,third]);
+ assert.doesNotMatch(renderHome('pt',[first,second,third]),/class="destination-group"/);
+ const fourth=project({...sample,id:12348,location:{city:'Lisboa'}});
+ const grouped=renderHome('pt',[first,second,third,fourth]);
  assert.equal((grouped.match(/class="destination-group"/g)||[]).length,2);
- assert.equal((grouped.match(/data-open-tour="/g)||[]).length,3);
+ assert.equal((grouped.match(/data-open-tour="/g)||[]).length,4);
  assert.match(grouped,/<h3 class="destination-title">Lisboa<\/h3>/);
  assert.match(grouped,/<h3 class="destination-title">Sintra<\/h3>/);
 });
@@ -47,4 +49,10 @@ test('one unpublished product does not block the rest of the live catalogue',asy
 test('current activation resolves a false legacy published flag',async()=>{
  const call=async path=>path.includes('experiences/ids')?[12345]:path.includes('active-ids')?{suppliers:[{supplierId:5,activityIds:[12345]}]}:path.includes('/components?')?{id:12345,activation:{activated:true}}:{...sample,published:false};
  assert.deepEqual((await load('en',call)).map(p=>p.id),[12345]);
+});
+
+test('compact cards omit long sales copy and expandable gallery retains all Bókun photos',()=>{
+ const p=project({...sample,photos:Array.from({length:6},(_,i)=>({originalUrl:'https://cdn.bokun.io/photo'+i+'.jpg'}))});
+ const home=renderHome('en',[p]);assert.match(home,/<h3>Tour name<\/h3>/);assert.doesNotMatch(home,/Short summary/);assert.match(home,/2 hours 30 minutes/);
+ const tour=renderTour('en',p);assert.match(tour,/<details class="extra-photos">/);assert.match(tour,/All photos \(6\)/);assert.equal((tour.match(/referrerpolicy="no-referrer"/g)||[]).length,6);assert.match(tour,/href="#booking"/);
 });

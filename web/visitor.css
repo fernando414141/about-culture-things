@@ -197,3 +197,21 @@ html{scroll-padding-top:calc(5.5rem + env(safe-area-inset-top))}
 .destination-group{margin-top:2rem}
 .destination-title{font:400 clamp(1.7rem,3vw,2.2rem)/1.2 var(--serif)}
 .destination-group .tour-card h4{font:400 clamp(1.3rem,2vw,1.7rem)/1.2 var(--serif);margin:0}
+
+/* Compact catalogue: preserve source titles and present small catalogues as one row. */
+.landing .band{padding-block:clamp(2.5rem,5vw,4.5rem)}
+.landing .band h2{font-size:clamp(2.35rem,4.2vw,3.8rem)}
+.live-tour-grid{gap:clamp(1.25rem,3vw,2.25rem)}
+.live-tour-grid .tour-card{gap:.65rem;min-width:0}
+.live-tour-grid .tour-card h3,.live-tour-grid .tour-card h4{font:400 clamp(1.45rem,2.2vw,1.95rem)/1.16 var(--serif);margin:0;text-wrap:pretty;overflow-wrap:anywhere}
+.live-tour-grid .card-meta{font-size:.92rem;margin:0;color:#465d53}
+.live-tour-grid .button{margin-top:auto}
+.live-tour-grid img{aspect-ratio:3/2}
+@media(min-width:760px){.live-tour-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.live-tour-grid:has(>li:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:520px) and (max-width:759px){.live-tour-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.experience h1{font-size:clamp(2.2rem,4vw,3.6rem);overflow-wrap:anywhere}
+.extra-photos{margin-block:.65rem 1rem}
+.extra-photos summary{min-height:44px;padding:.65rem 0;text-decoration:underline;text-underline-offset:.25em;width:fit-content}
+.extra-photos .tour-gallery{margin-top:.25rem}
+.mobile-booking{margin-top:1rem}
+@media(min-width:1000px){.mobile-booking{display:none}}
