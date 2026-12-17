@@ -215,3 +215,20 @@ html{scroll-padding-top:calc(5.5rem + env(safe-area-inset-top))}
 .extra-photos .tour-gallery{margin-top:.25rem}
 .mobile-booking{margin-top:1rem}
 @media(min-width:1000px){.mobile-booking{display:none}}
+
+/* Compact tour information and expandable route details. */
+.experience .tour-facts{display:block;margin-top:1.5rem}
+.experience .tour-facts h2{font-size:clamp(1.45rem,2.4vw,1.9rem);margin:0 0 .6rem}
+.itinerary-overview,.inclusion-grid{margin-bottom:1.5rem}
+.experience .tour-facts .stop-list{margin:0;padding-inline-start:1.5rem}
+.tour-stop summary,.tour-detail summary{min-height:44px;padding:.65rem .15rem;font-weight:600;cursor:pointer}
+.tour-stop{border-bottom:1px solid var(--line)}
+.tour-stop p{margin:0 0 .85rem}
+.inclusion-grid{display:grid;gap:1.2rem}
+.fact-list{padding-inline-start:1.2rem;margin:.25rem 0 0}
+.fact-list li{margin:.25rem 0;overflow-wrap:anywhere}
+.tour-detail{border-top:1px solid var(--line)}
+.tour-detail:last-child{border-bottom:1px solid var(--line)}
+.tour-detail .detail-body{padding-bottom:.8rem}
+.tour-detail summary{font-family:var(--serif);font-size:1.25rem;font-weight:400}
+@media(min-width:620px){.inclusion-grid:has(>section:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -54,5 +54,16 @@ test('current activation resolves a false legacy published flag',async()=>{
 test('compact cards omit long sales copy and expandable gallery retains all Bókun photos',()=>{
  const p=project({...sample,photos:Array.from({length:6},(_,i)=>({originalUrl:'https://cdn.bokun.io/photo'+i+'.jpg'}))});
  const home=renderHome('en',[p]);assert.match(home,/<h3>Tour name<\/h3>/);assert.doesNotMatch(home,/Short summary/);assert.match(home,/2 hours 30 minutes/);
- const tour=renderTour('en',p);assert.match(tour,/<details class="extra-photos">/);assert.match(tour,/All photos \(6\)/);assert.equal((tour.match(/referrerpolicy="no-referrer"/g)||[]).length,6);assert.match(tour,/href="#booking"/);
+ const tour=renderTour('en',p);assert.match(tour,/<details class="extra-photos">/);assert.match(tour,/More photos \(3\)/);assert.equal((tour.match(/referrerpolicy="no-referrer"/g)||[]).length,6);assert.match(tour,/href="#booking"/);
+});
+
+test('compact tour presentation uses confirmed duration and readable requirements',()=>{
+ const p=project({...sample,id:1333723,durationHours:5,durationMinutes:30,excerpt:'A private tour of Sintra.',description:'A long description.\nDuration: 6 to 7 hours',knowBeforeYouGoItems:['PASSPORT_REQUIRED','PUBLIC_TRANSPORTATION_NEARBY','UNKNOWN_INTERNAL_CODE'],cancellationPolicy:{title:'Standard Viator policy'},agendaItems:[{title:'Sintra — long heading',body:'UNESCO World Heritage Menu publisher'}]});
+ const tour=renderTour('en',p);
+ assert.match(tour,/6 hours/);assert.doesNotMatch(tour,/5 hours 30 minutes|6 to 7 hours|UNKNOWN_INTERNAL_CODE|PASSPORT_REQUIRED|Standard Viator policy|Menu publisher/);
+ assert.match(tour,/Passport required/);assert.match(tour,/Public transport nearby/);assert.match(tour,/class="tour-stop"/);assert.match(tour,/UNESCO World Heritage Site/);assert.match(tour,/Open booking calendar/);
+ assert.match(renderHome('en',[p]),/6 hours/);assert.match(renderHome('en',[{...p,minutes:420}]),/7 hours/);
+ const group=project({...sample,id:1333724,excerpt:'Enjoy private transportation and hotel pickup.',included:'Private transportation\nAir-conditioned vehicle\nHotel pickup and drop-off'});
+ const shared=renderTour('en',group);assert.doesNotMatch(shared,/Private transportation|private transportation and hotel pickup/);assert.match(shared,/small-group tour/);assert.match(shared,/Check pickup details when booking/);
+ assert.match(renderTour('es',p),/Pasaporte obligatorio/);
 });
