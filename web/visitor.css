@@ -215,3 +215,19 @@ html{scroll-padding-top:calc(5.5rem + env(safe-area-inset-top))}
 .tour-detail .detail-body{padding-bottom:.8rem}
 .tour-detail summary{font-family:var(--serif);font-size:1.25rem;font-weight:400}
 @media(min-width:620px){.inclusion-grid:has(>section:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Discovery and direct enquiries: same editorial palette as existing tours. */
+.tour-card .card-meta{font-size:.92rem;color:#465d53;margin:0;max-width:none}
+.direct-enquiry{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.45rem 1rem;margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid var(--line);text-align:center}
+.direct-enquiry a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.section-intro{max-width:60ch;margin:.8rem 0 1.5rem}
+.guide-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem;list-style:none;padding:0;margin:1.5rem 0 0}
+.guide-links li{border-top:1px solid var(--line);padding:.9rem 0;min-width:0;margin:0}
+.guide-links a{display:inline-flex;align-items:center;min-height:44px;font:400 clamp(1.3rem,2.4vw,1.8rem)/1.2 var(--serif);overflow-wrap:anywhere}
+.guide-links p{margin:.25rem 0 0;max-width:48ch;color:#465d53}
+.travel-guide .guide-links{grid-template-columns:1fr}
+.travel-guide .button{margin-top:.65rem}
+.experience .mobile-booking{margin:1rem 0 .4rem}
+@media(max-width:759px){.guide-links{grid-template-columns:1fr}.tour-card .button{width:100%;text-align:center}}
+@media(max-width:600px){.landing .primary-nav a:nth-child(2){display:inline-flex}.landing .primary-nav .reviews-link{display:none}.landing .primary-nav a[href="#guides"]{white-space:normal;line-height:1.1;max-width:5rem;text-align:center}.guide .primary-nav a:nth-child(2){display:none}}
+@media(max-width:380px){.landing .primary-nav a[href="#guides"]{display:none}.landing .primary-nav .reviews-link{display:none}}

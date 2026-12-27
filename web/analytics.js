@@ -248,7 +248,9 @@
     var outbound = event.target.closest('a[data-external-booking], .bokun-fallback a');
     if (outbound && metaLoaded && marketingChoice() === 'accepted' && window.fbq) window.fbq('trackCustom','WebsiteBookingClick',{page_path:location.pathname});
     if (outbound) track('booking_handoff',{page_path:location.pathname,tour_id:document.body.dataset.tour||'catalogue'});
-    var contact = event.target.closest('a[href^="https://wa.me/"],a[href^="tel:"],a[href^="mailto:"]');
+    var share = event.target.closest('a[data-share]');
+    if (share) track('share',{method:'whatsapp',content_type:'website',item_id:location.pathname});
+    var contact = !share && event.target.closest('a[href^="https://wa.me/"],a[href^="tel:"],a[href^="mailto:"]');
     if (contact) track('contact_click',{page_path:location.pathname,contact_method:contact.href.startsWith('tel:')?'phone':contact.href.startsWith('mailto:')?'email':'whatsapp'});
   });
   addSettingsLink();

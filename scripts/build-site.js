@@ -11,7 +11,7 @@ const pages = [
   'site/fonts/dmsans-OFL.txt', 'site/fonts/newsreader-OFL.txt',
 ];
 const directories = [
-  'es', 'pt', 'experiences', 'guides', 'terms', 'privacy', 'cancellation',
+  'es', 'pt', 'experiences', 'guides', 'partners', 'tailor-made', 'terms', 'privacy', 'cancellation',
   'thank-you', 'admin', 'test', 'site/images', 'site/fonts', 'template/css', 'template/js', 'web',
 ];
 const publicAsset = /\.(?:html|css|js|webp|png|jpe?g|svg|ico|woff2)$/i;

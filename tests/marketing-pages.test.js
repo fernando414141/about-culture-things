@@ -100,6 +100,29 @@ test('tour layout puts the booking beside details at desktop widths and avoids d
   for (const prefix of Object.values(locales)) for (const slug of Object.keys(tours)) {
     const html = read(prefix + 'experiences/' + slug + '/index.html');
     assert.equal((html.match(/<details class="credits">/g)||[]).length,1);
-    assert.match(html,/visitor\.css\?v=3/);
+    assert.match(html,/visitor\.css\?v=7/);
+  }
+});
+
+test('all travel guides and enquiry pages are localized, indexable and linked', () => {
+  const routes=['guides/', 'guides/sintra-day-trip/', 'guides/cascais-day-trip/', 'guides/cabo-da-roca/', 'guides/pena-regaleira/', 'tailor-made/', 'partners/'];
+  const sitemap=read('sitemap.xml');
+  for(const [code,prefix] of Object.entries(locales)) {
+    const home=read(prefix+'index.html');
+    assert.match(home,/id="guides"/);
+    for(const route of routes){
+      const html=read(prefix+route+'index.html');
+      assert.ok(html.includes(`<html lang="${code}">`));
+      assert.ok(html.includes(`rel="canonical" href="${domain}/${prefix}${route}"`));
+      assert.ok(sitemap.includes(`<loc>${domain}/${prefix}${route}</loc>`));
+      for(const [lang,p] of Object.entries({...locales,'x-default':''})) assert.ok(html.includes(`hreflang="${lang}" href="${domain}/${p}${route}"`));
+      assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1);
+      assert.doesNotMatch(html,/data-open-tour|BokunWidgetsLoader|data-calendar/);
+    }
+    assert.ok(home.includes(`href="/${prefix}tailor-made/"`));
+    assert.ok(home.includes(`href="/${prefix}partners/"`));
+    assert.match(home,/data-share href="https:\/\/wa\.me\/\?text=/);
+    assert.match(read(prefix+'tailor-made/index.html'),/wa\.me\/351968510019\?text=/);
+    assert.match(read(prefix+'partners/index.html'),/mailto:aboutculturethings@gmail\.com\?subject=/);
   }
 });

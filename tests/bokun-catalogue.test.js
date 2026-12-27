@@ -81,3 +81,13 @@ test('shared tour displays six hours in every language and only corrects the sta
   assert.match(home,/visitor\.js\?v=3/);
  }
 });
+
+test('direct booking improvements retain live product IDs and do not infer price or capacity for new products',()=>{
+ const p=project({...sample,id:1333724});
+ for(const [lang,label] of [['en','See prices &amp; availability'],['pt','Ver preços e disponibilidade'],['es','Ver precios y disponibilidad']]){
+  const home=renderHome(lang,[p]);assert.ok(home.includes(label));assert.match(home,/data-open-tour="1333724"/);
+  assert.ok(home.includes('id="guides"'));assert.ok(home.includes('/tailor-made/'));
+  const tour=renderTour(lang,p);assert.ok(tour.indexOf('class="button mobile-booking"')<tour.indexOf('class="tour-gallery"'));assert.ok(tour.includes('experience-calendar/1333724?lang='+lang));
+  const unknown=renderHome(lang,[project(sample)]).match(/<article class="tour-card">([\s\S]+?)<\/article>/)[1];assert.doesNotMatch(unknown,/6 guests|6 participantes|6 pasajeros|€\d/);
+ }
+});
