@@ -67,3 +67,17 @@ test('compact tour presentation uses confirmed duration and readable requirement
  const shared=renderTour('en',group);assert.doesNotMatch(shared,/Private transportation|private transportation and hotel pickup/);assert.match(shared,/small-group tour/);assert.match(shared,/Check pickup details when booking/);
  assert.match(renderTour('es',p),/Pasaporte obligatorio/);
 });
+
+test('shared tour displays six hours in every language and only corrects the stale 330-minute value',()=>{
+ const p=project({...sample,id:1333724,durationHours:5,durationMinutes:30,location:{city:'Cascais'}});
+ for(const [lang,label] of [['en','6 hours'],['pt','6 horas'],['es','6 horas']]){
+  const home=renderHome(lang,[p]);
+  assert.ok(home.includes('Cascais · '+label));
+  assert.ok(renderTour(lang,p).includes('Cascais · '+label));
+  assert.ok(renderHome(lang,[{...p,minutes:420}]).includes(lang==='en'?'7 hours':'7 horas'));
+  assert.ok(renderHome(lang,[{...p,id:12345}]).includes(lang==='en'?'5 hours 30 minutes':'5 horas 30 minutos'));
+  assert.doesNotMatch(home,/video-toggle/);
+  assert.match(home,/<video[^>]*autoplay muted loop playsinline/);
+  assert.match(home,/visitor\.js\?v=3/);
+ }
+});

@@ -34,16 +34,14 @@ if (masthead) {
 }
 const video = document.querySelector('.hero-video');
 if (video) {
-  const button = document.querySelector('.video-toggle');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const portrait = matchMedia('(max-width: 700px) and (orientation: portrait)');
   const data = matchMedia('(prefers-reduced-data: reduce)');
   const saveData = () => data.matches || navigator.connection?.saveData;
   let visible = true;
-  let manuallyPaused = false;
 
   function play() {
-    if (motion.matches || saveData() || manuallyPaused || !visible || document.hidden) return;
+    if (motion.matches || saveData() || !visible || document.hidden) return;
     if (!video.src) {
       video.hidden = false;
       video.muted = true;
@@ -55,22 +53,9 @@ if (video) {
 
   video.addEventListener('playing', () => {
     video.classList.add('is-started');
-    button.hidden = false;
-    button.dataset.playing = 'true';
-    button.setAttribute('aria-label', button.dataset.pause);
-  });
-  video.addEventListener('pause', () => {
-    button.dataset.playing = 'false';
-    button.setAttribute('aria-label', button.dataset.play);
   });
   video.addEventListener('error', () => {
     video.hidden = true;
-    button.hidden = true;
-  });
-  button.addEventListener('click', () => {
-    manuallyPaused = !video.paused;
-    if (manuallyPaused) video.pause();
-    else play();
   });
   function visibilityChanged() {
     if (visible && !document.hidden && !motion.matches && !saveData()) play();
