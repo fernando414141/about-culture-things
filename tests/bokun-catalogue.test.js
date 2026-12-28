@@ -91,3 +91,22 @@ test('direct booking improvements retain live product IDs and do not infer price
   const unknown=renderHome(lang,[project(sample)]).match(/<article class="tour-card">([\s\S]+?)<\/article>/)[1];assert.doesNotMatch(unknown,/6 guests|6 participantes|6 pasajeros|€\d/);
  }
 });
+
+test('direct price labels are opt-in, localized, and distinguish per person from per booking',()=>{
+ const group=project({...sample,id:1333724}),priv=project({...sample,id:1333723});
+ const prices={1333724:{cents:8900,unit:'person',from:false},1333723:{cents:32000,unit:'group',from:true}};
+ for(const [lang,person,privateGroup,from] of [['en','per person','per private group','From'],['pt','por pessoa','por grupo privado','Desde'],['es','por persona','por grupo privado','Desde']]){
+  const home=renderHome(lang,[group,priv],prices);
+  const tour=renderTour(lang,priv,prices);
+  assert.ok(home.includes(person));assert.ok(home.includes(privateGroup));assert.ok(home.includes(from));assert.ok(tour.includes(privateGroup));assert.ok(tour.includes(from));
+  assert.doesNotMatch(renderHome(lang,[group,priv]),/<strong>[^<]*€/);
+  assert.doesNotMatch(renderHome(lang,[project(sample)],prices),/<strong>[^<]*€/);
+  assert.doesNotMatch(renderHome(lang,[group],{1333724:{cents:-100,unit:'person',from:false}}),/<strong>[^<]*€/);
+ }
+});
+test('inactive Fátima is excluded from listings and sitemap even when a price is staged',async()=>{
+ const call=async path=>path.includes('experiences/ids')?[1333724]:path.includes('active-ids')?{suppliers:[{supplierId:5,activityIds:[1333724,1396533]}]}:{...sample,id:1333724};
+ const products=await load('en',call);assert.deepEqual(products.map(p=>p.id),[1333724]);
+ assert.doesNotMatch(renderHome('en',products,{1396533:{cents:44900,unit:'group',from:true}}),/1396533|449/);
+ assert.doesNotMatch(renderSitemap(products),/1396533/);
+});
