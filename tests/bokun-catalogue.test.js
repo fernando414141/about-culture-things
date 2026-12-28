@@ -99,7 +99,7 @@ test('direct price labels are opt-in, localized, and distinguish per person from
   const home=renderHome(lang,[group,priv],prices);
   const tour=renderTour(lang,priv,prices);
   assert.ok(home.includes(person));assert.ok(home.includes(privateGroup));assert.ok(home.includes(from));assert.ok(tour.includes(privateGroup));assert.ok(tour.includes(from));
-  assert.doesNotMatch(renderHome(lang,[group,priv]),/<strong>[^<]*€/);
+  assert.doesNotMatch(renderHome(lang,[group,priv],{}),/<strong>[^<]*€/);
   assert.doesNotMatch(renderHome(lang,[project(sample)],prices),/<strong>[^<]*€/);
   assert.doesNotMatch(renderHome(lang,[group],{1333724:{cents:-100,unit:'person',from:false}}),/<strong>[^<]*€/);
  }
@@ -109,4 +109,24 @@ test('inactive Fátima is excluded from listings and sitemap even when a price i
  const products=await load('en',call);assert.deepEqual(products.map(p=>p.id),[1333724]);
  assert.doesNotMatch(renderHome('en',products,{1396533:{cents:44900,unit:'group',from:true}}),/1396533|449/);
  assert.doesNotMatch(renderSitemap(products),/1396533/);
+});
+
+test('approved direct prices display minimum booking totals and private group caps in all locales',()=>{
+ const ids=[1333724,1333723,1333725,1396533];
+ const products=ids.map(id=>project({...sample,id}));
+ for(const lang of ['en','pt','es']){
+  const home=renderHome(lang,products);
+  for(const [id,amount,minimum] of [[1333724,90,180],[1333723,380],[1333725,32,64],[1396533,600]]){
+   const p=products.find(x=>x.id===id);
+   const tour=renderTour(lang,p);
+   const label=tour.match(/<p class="tour-location"><strong>([^<]+)<\/strong>/)?.[1];
+   assert.ok(label,lang+' '+id);
+   assert.ok(label.includes(String(amount)));
+   assert.ok(home.includes(label));
+   if(minimum){assert.ok(label.includes(String(minimum)));assert.match(label,/minimum per booking|mínimo por reserva/);}
+   else assert.match(label,/per private group|por grupo privado/);
+   if(id===1333725)assert.match(tour,/(?:Up to|Até|Hasta) 15/);
+   if(id===1396533)assert.match(tour,/(?:Up to|Até|Hasta) 6/);
+  }
+ }
 });
