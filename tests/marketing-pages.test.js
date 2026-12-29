@@ -102,7 +102,7 @@ test('tour layout puts the booking beside details at desktop widths and avoids d
   for (const prefix of Object.values(locales)) for (const slug of Object.keys(tours)) {
     const html = read(prefix + 'experiences/' + slug + '/index.html');
     assert.equal((html.match(/<details class="credits">/g)||[]).length,1);
-    assert.match(html,/visitor\.css\?v=10/);
+    assert.match(html,/visitor\.css\?v=11/);
   }
 });
 

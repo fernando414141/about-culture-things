@@ -72,8 +72,10 @@ test('Sintra cards share one route title and cover, and detail variants link to 
   assert.ok(home.includes('class="tour-type">'+sharedType));
   assert.ok(home.includes('class="tour-type private">'+privateType));
   const tour=renderTour(lang,shared,undefined,[shared,priv]);
-  assert.ok(tour.includes('<h1>'+name+' — '+sharedType+'</h1>'));
+  assert.ok(tour.includes('<h1>'+name+'</h1>'));
   assert.ok(tour.includes('class="option" href="'+route(priv.id,lang)+'">'+privateType));
+  const privateTour=renderTour(lang,priv,undefined,[shared,priv]);
+  assert.ok(privateTour.indexOf('class="option" href="'+route(shared.id,lang)+'">')<privateTour.indexOf('class="option selected"'));
   assert.doesNotMatch(renderTour(lang,shared,undefined,[shared]),/class="tour-options"/);
  }
 });

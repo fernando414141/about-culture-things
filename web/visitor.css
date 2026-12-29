@@ -469,3 +469,6 @@ body{line-height:1.55}
  .guide-links li{padding:1rem}
 }
 @media(prefers-reduced-motion:reduce){.tour-card .card-visual img{transition:none}}
+/* Align price rows without duplicating a product's selected modality in the headline. */
+.experience .experience-copy>.tour-type{display:inline-block;margin-bottom:.65rem}
+@media(min-width:630px){.tour-card .card-price{min-block-size:3.65rem}}
