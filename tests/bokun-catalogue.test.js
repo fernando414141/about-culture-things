@@ -26,19 +26,32 @@ test('native pages render new products with localized canonical, calendar, escap
  assert.equal((renderHome('en',[]).match(/data-open-tour="/g)||[]).length,0);
 });
 
-test('destinations group automatically from Bókun without duplicating products',()=>{
+test('one balanced catalogue grid keeps every destination and product visible',()=>{
  const first=project({...sample,location:{city:'Sintra'}});
  const second=project({...sample,id:12346,location:{city:'Lisboa'}});
  const third=project({...sample,id:12347,location:{city:'sintra'}});
- assert.equal(first.city,'Sintra');
- assert.doesNotMatch(renderHome('en',[first]),/class="destination-group"/);
- assert.doesNotMatch(renderHome('pt',[first,second,third]),/class="destination-group"/);
  const fourth=project({...sample,id:12348,location:{city:'Lisboa'}});
- const grouped=renderHome('pt',[first,second,third,fourth]);
- assert.equal((grouped.match(/class="destination-group"/g)||[]).length,2);
- assert.equal((grouped.match(/data-open-tour="/g)||[]).length,4);
- assert.match(grouped,/<h3 class="destination-title">Lisboa<\/h3>/);
- assert.match(grouped,/<h3 class="destination-title">Sintra<\/h3>/);
+ const home=renderHome('pt',[first,second,third,fourth]);
+ assert.equal((home.match(/class="tour-grid live-tour-grid"/g)||[]).length,1);
+ assert.doesNotMatch(home,/class="destination-group"/);
+ assert.equal((home.match(/data-open-tour="/g)||[]).length,4);
+ assert.match(home,/Sintra ·/);
+ assert.match(home,/Lisboa ·/);
+});
+test('Fátima fallback gallery includes all four licensed local photos, but never overrides Bókun media',()=>{
+ const product=project({...sample,id:1396533,photos:[]});
+ for(const lang of ['en','pt','es']){
+  const home=renderHome(lang,[product]);
+  const tour=renderTour(lang,product);
+  assert.match(home,/fatima-tour.jpg/);
+  assert.match(home,/Francisco Conde Sánchez/);
+  for(const name of ['fatima','batalha','nazare','obidos'])assert.ok(tour.includes(name+'-tour.jpg'),name);
+  assert.ok(tour.includes('CC BY-SA 4.0'));
+  assert.ok(tour.indexOf('id="booking"')<tour.indexOf('class="wrap experience-details"'));
+  assert.match(tour,/https:\/\/aboutculturethings.com\/site\/images\/fatima-tour.jpg/);
+  const own=renderTour(lang,project({...sample,id:1396533}));
+  assert.doesNotMatch(own,/fatima-tour.jpg|Francisco Conde Sánchez/);
+ }
 });
 
 test('one unpublished product does not block the rest of the live catalogue',async()=>{
