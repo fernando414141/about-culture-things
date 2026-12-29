@@ -74,7 +74,8 @@
     var fromUrl = new URLSearchParams(location.search).get('lang');
     var selected = document.getElementById('language') || document.getElementById('legal-language');
     var pathLanguage = location.pathname.match(/^\/(es|pt)(?:\/|$)/);
-    var value = (pathLanguage && pathLanguage[1]) || (selected && selected.value) || fromUrl || (function () { try {return localStorage.getItem('act-lang');} catch (_) {return null;} })() || (navigator.language || 'en').slice(0,2);
+    var pageLanguage = document.body?.classList?.contains('visitor') && document.documentElement?.lang?.slice(0,2);
+    var value = pageLanguage || (pathLanguage && pathLanguage[1]) || (selected && selected.value) || fromUrl || (function () { try {return localStorage.getItem('act-lang');} catch (_) {return null;} })() || (navigator.language || 'en').slice(0,2);
     return locales[value] ? value : 'en';
   }
   window.dataLayer = window.dataLayer || [];
@@ -259,3 +260,4 @@
   startMeta();
   if (getChoice() === null || marketingChoice() === null) showBanner();
 })();
+

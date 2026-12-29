@@ -39,12 +39,14 @@ test('one balanced catalogue grid keeps every destination and product visible',(
  assert.match(home,/Lisboa ·/);
 });
 test('Fátima fallback gallery includes all four licensed local photos, but never overrides Bókun media',()=>{
- const product=project({...sample,id:1396533,photos:[]});
+ const product=project({...sample,id:1396533,photos:[],location:{city:'Lisbon'}});
  for(const lang of ['en','pt','es']){
   const home=renderHome(lang,[product]);
   const tour=renderTour(lang,product);
   assert.match(home,/fatima-tour.jpg/);
   assert.match(home,/Francisco Conde Sánchez/);
+  assert.ok(home.includes(lang==='en'?'Lisbon ·':'Lisboa ·'));
+  assert.doesNotMatch(tour,/class="extra-photos"/);
   for(const name of ['fatima','batalha','nazare','obidos'])assert.ok(tour.includes(name+'-tour.jpg'),name);
   assert.ok(tour.includes('CC BY-SA 4.0'));
   assert.ok(tour.indexOf('id="booking"')<tour.indexOf('class="wrap experience-details"'));
@@ -143,3 +145,4 @@ test('approved direct prices display minimum booking totals and private group ca
   }
  }
 });
+
