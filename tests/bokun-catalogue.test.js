@@ -38,8 +38,8 @@ test('one balanced catalogue grid keeps every destination and product visible',(
  assert.match(home,/Sintra ·/);
  assert.match(home,/Lisboa ·/);
 });
-test('Fátima fallback gallery includes all four licensed local photos, but never overrides Bókun media',()=>{
- const product=project({...sample,id:1396533,photos:[],location:{city:'Lisbon'}});
+test('Fátima lists three destinations, never includes Batalha, and preserves licensed photographs',()=>{
+ const product=project({...sample,id:1396533,title:'Fátima, Batalha, Nazaré & Óbidos',excerpt:'Old route includes Batalha',photos:[],location:{city:'Lisbon'},agendaItems:[{title:'Fátima',index:0},{title:'Batalha – Monastery',index:1},{title:'Nazaré',index:2},{title:'Óbidos',index:3}]});
  for(const lang of ['en','pt','es']){
   const home=renderHome(lang,[product]);
   const tour=renderTour(lang,product);
@@ -47,12 +47,34 @@ test('Fátima fallback gallery includes all four licensed local photos, but neve
   assert.match(home,/Francisco Conde Sánchez/);
   assert.ok(home.includes(lang==='en'?'Lisbon ·':'Lisboa ·'));
   assert.doesNotMatch(tour,/class="extra-photos"/);
-  for(const name of ['fatima','batalha','nazare','obidos'])assert.ok(tour.includes(name+'-tour.jpg'),name);
+  for(const name of ['fatima','nazare','obidos'])assert.ok(tour.includes(name+'-tour.jpg'),name);
+  assert.doesNotMatch(tour,/Batalha|Batalla|batalha-tour/i);
+  assert.doesNotMatch(home,/Batalha|Batalla|batalha-tour/i);
+  assert.equal((tour.match(/class="tour-stop"/g)||[]).length,3);
   assert.ok(tour.includes('CC BY-SA 4.0'));
   assert.ok(tour.indexOf('id="booking"')<tour.indexOf('class="wrap experience-details"'));
   assert.match(tour,/https:\/\/aboutculturethings.com\/site\/images\/fatima-tour.jpg/);
   const own=renderTour(lang,project({...sample,id:1396533}));
   assert.doesNotMatch(own,/fatima-tour.jpg|Francisco Conde Sánchez/);
+ }
+});
+test('Sintra cards share one route title and cover, and detail variants link to each other',()=>{
+ const shared=project({...sample,id:1333724,photos:[{originalUrl:'https://cdn.bokun.io/shared.jpg'}]});
+ const priv=project({...sample,id:1333723,photos:[{originalUrl:'https://cdn.bokun.io/private.jpg'}]});
+ for(const [lang,name,sharedType,privateType] of [
+  ['en','Sintra, Cabo da Roca &amp; Cascais','Shared','Private'],
+  ['pt','Sintra, Cabo da Roca e Cascais','Partilhado','Privado'],
+  ['es','Sintra, Cabo da Roca y Cascais','Compartido','Privado']
+ ]){
+  const home=renderHome(lang,[shared,priv]);
+  assert.equal(home.split('<h3>'+name+'</h3>').length-1,2);
+  assert.equal(home.split('https://cdn.bokun.io/shared.jpg').length-1,2);
+  assert.ok(home.includes('class="tour-type">'+sharedType));
+  assert.ok(home.includes('class="tour-type private">'+privateType));
+  const tour=renderTour(lang,shared,undefined,[shared,priv]);
+  assert.ok(tour.includes('<h1>'+name+' — '+sharedType+'</h1>'));
+  assert.ok(tour.includes('class="option" href="'+route(priv.id,lang)+'">'+privateType));
+  assert.doesNotMatch(renderTour(lang,shared,undefined,[shared]),/class="tour-options"/);
  }
 });
 
@@ -87,8 +109,8 @@ test('shared tour displays six hours in every language and only corrects the sta
  const p=project({...sample,id:1333724,durationHours:5,durationMinutes:30,location:{city:'Cascais'}});
  for(const [lang,label] of [['en','6 hours'],['pt','6 horas'],['es','6 horas']]){
   const home=renderHome(lang,[p]);
-  assert.ok(home.includes('Cascais · '+label));
-  assert.ok(renderTour(lang,p).includes('Cascais · '+label));
+  assert.ok(home.includes(label+' · '));
+  assert.ok(renderTour(lang,p).includes(label+' · '));
   assert.ok(renderHome(lang,[{...p,minutes:420}]).includes(lang==='en'?'7 hours':'7 horas'));
   assert.ok(renderHome(lang,[{...p,id:12345}]).includes(lang==='en'?'5 hours 30 minutes':'5 horas 30 minutos'));
   assert.doesNotMatch(home,/video-toggle/);

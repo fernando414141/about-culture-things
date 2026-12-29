@@ -1,14 +1,16 @@
 # About Culture Things
 
-Local guided tours in Sintra, starting in Lisbon or Sintra depending on the tour. RNAAT registration 726/2024. The site is available in English, European Portuguese and Spanish.
+Local guided tours in Sintra and central Portugal, starting in Lisbon or Sintra depending on the tour. RNAAT registration 726/2024. The site is available in English, European Portuguese and Spanish.
 
 Official website: https://aboutculturethings.com/
 Contact: aboutculturethings@gmail.com
 
 ## Tours
-- [Small-group Sintra](https://aboutculturethings.com/experiences/sintra-coast/): guided trip from Lisbon to Sintra, Cabo da Roca and Cascais.
-- [Private Sintra tour](https://aboutculturethings.com/experiences/private-sintra/): Sintra, Cabo da Roca and Cascais with a local guide and a vehicle for the group.
+- [Sintra, Cabo da Roca & Cascais — Shared](https://aboutculturethings.com/experiences/sintra-coast/): guided trip from Lisbon to Sintra, Cabo da Roca and Cascais.
+- [Sintra, Cabo da Roca & Cascais — Private](https://aboutculturethings.com/experiences/private-sintra/): Sintra, Cabo da Roca and Cascais with a local guide and a vehicle for the group.
 - [Sintra walking tour](https://aboutculturethings.com/experiences/sintra-walk/): historic Sintra on foot, with queijadas and travesseiros.
+
+- [Fátima, Óbidos & Nazaré — Private](https://aboutculturethings.com/experiences/tour-1396533/): private full-day trip from Lisbon for one to six guests, visiting the three destinations.
 
 ## Booking
 Bókun is the source of truth for live prices, currency, dates, capacity, guide languages, meeting points and booking conditions. Book from the relevant tour page. See the [terms](https://aboutculturethings.com/terms/) and [cancellation policy](https://aboutculturethings.com/cancellation/).
@@ -27,3 +29,4 @@ Bókun is the source of truth for live prices, currency, dates, capacity, guide 
 - [Guías de viaje](https://aboutculturethings.com/es/guides/)
 - [Tailored tour enquiry](https://aboutculturethings.com/tailor-made/): contact Rita for a quote; no booking is confirmed until agreed.
 - [Independent guide collaborations](https://aboutculturethings.com/partners/)
+

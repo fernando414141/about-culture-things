@@ -398,3 +398,74 @@ html { scroll-padding-top: calc(5.2rem + env(safe-area-inset-top)); }
 /* Exactly four destination images get equal prominence, without a hidden fourth stop. */
 .experience .tour-gallery:has(img:nth-child(4):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(2,minmax(0,1fr)); }
 .experience .extra-photos .tour-gallery:has(img:nth-child(4):last-child) { grid-template-rows: auto; }
+
+/* A consistent, more booking-focused visual system across the public site. */
+:root{--paper:#fbfaf7;--green:#183e33;--muted:#4e6258;--line:#dedbd1;--gutter:clamp(1rem,3.8vw,3.3rem)}
+body{line-height:1.55}
+.masthead,.landing .masthead,.landing .masthead.is-scrolled{min-height:4.25rem}
+.wordmark{letter-spacing:-.025em}
+.primary-nav a:hover,.tour-nav:hover{color:#516f60;text-decoration:none}
+.hero{min-height:clamp(21rem,47svh,30rem);padding-block:2.5rem}
+.hero h1{font-size:clamp(3.2rem,6.1vw,5.6rem)}
+.hero::after{background:linear-gradient(90deg,#10271de8,#10271da6 44%,#10271d23 88%)}
+.landing .band{padding-block:clamp(2rem,3.5vw,3.8rem)}
+.landing .band h2{letter-spacing:-.025em}
+.live-tour-grid{margin-top:1.25rem}
+.tour-card,.live-tour-grid .tour-card{border-radius:14px;background:#fff;box-shadow:0 2px 12px #163a3009}
+.tour-card .card-visual{aspect-ratio:3/2}
+.tour-card .card-visual img{height:100%;transition:transform .28s ease}
+.tour-card:hover .card-visual img{transform:scale(1.025)}
+.card-body{gap:.65rem;padding:1.05rem}
+.tour-type{align-self:flex-start;border-radius:4px;padding:.18rem .55rem;background:#edf2eb;font:600 .78rem/1.5 'DM Sans',system-ui,sans-serif;color:#315547}
+.tour-type.private{background:#e8dfcd;color:#59452d}
+.tour-card h3,.live-tour-grid .tour-card h3{font-size:clamp(1.5rem,2vw,1.9rem);line-height:1.1}
+.tour-card .card-meta{font-size:.92rem;color:var(--muted)}
+.tour-card .card-price{padding-top:.75rem;font-size:1rem}
+.tour-card .button,.live-tour-grid .button{border-radius:7px;min-height:48px}
+.direct-enquiry{padding:1rem 1.25rem;background:#f2eee5;border:0;border-radius:10px}
+.direct-enquiry a:hover{color:#516f60}
+.reviews{background:#eaece3}
+.reviews .wrap{gap:1.25rem 3rem}
+.guest-quote blockquote{max-width:38ch;line-height:1.28}
+.guest-quote figcaption{color:var(--muted);font-size:.9rem}
+.guide-links{gap:.85rem}
+.guide-links li{border:1px solid var(--line);border-radius:10px;background:#fff;padding:1.1rem 1.25rem}
+.guide-links a{min-height:0;display:block;font-size:clamp(1.3rem,2vw,1.7rem)}
+.guide-links p{margin-top:.65rem}
+.guide-links a:hover{text-decoration:underline}
+.questions details{border-bottom:1px solid var(--line)}
+.questions summary{font-size:1.05rem}
+.site-footer .footer-content{column-gap:3rem}
+.site-footer .footer-links a:hover{text-decoration:underline}
+.travel-guide{padding-block:clamp(2.2rem,4vw,4.5rem);line-height:1.65}
+.travel-guide h1{letter-spacing:-.025em}
+.travel-guide a{overflow-wrap:anywhere}
+.experience h1{font-size:clamp(2.1rem,3.8vw,3.4rem);letter-spacing:-.022em}
+.experience .tour-options{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+.tour-options .option{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.4rem 1rem;border:1px solid var(--line);border-radius:6px;color:var(--green);font-weight:600;text-decoration:none;background:#fff}
+.tour-options .option.selected{color:#fff;background:var(--green);border-color:var(--green)}
+.tour-options a.option:hover{border-color:var(--green);background:#eef1e8}
+.experience .tour-gallery{border-radius:12px}
+.experience .booking{padding:1.15rem;background:#fff;border-radius:14px}
+.experience .booking h2{letter-spacing:-.025em}
+.experience .itinerary-overview,.experience .inclusion-grid{background:#fff}
+.experience .tour-stop summary,.experience .tour-detail summary{font-weight:600}
+.experience .tour-stop summary:hover,.experience .tour-detail summary:hover{color:#516f60}
+@media(min-width:1000px){.experience .booking{min-width:0}}
+@media(max-width:630px){
+ .hero{min-height:clamp(17.5rem,38svh,25rem);padding-block:1.5rem}
+ .hero h1{font-size:clamp(2.95rem,11vw,4rem);max-width:12ch}
+ .hero-subtitle{margin-bottom:1rem;font-size:1.02rem}
+ .landing .masthead .wordmark{min-height:44px}
+ .landing .primary-nav a,.landing .primary-nav a[href="#guides"],.landing .primary-nav .reviews-link{min-height:42px}
+ .landing .band{padding-block:2rem}
+ .tour-card .card-visual{aspect-ratio:16/10}
+ .tour-card h3,.live-tour-grid .tour-card h3{font-size:1.8rem}
+ .card-body{padding:1rem}
+ .experience .booking{padding:.75rem}
+ .experience .tour-options .option{flex:1}
+ .experience .tour-gallery{height:clamp(11rem,52vw,18rem)}
+ .site-footer .footer-links{gap:0 .9rem}
+ .guide-links li{padding:1rem}
+}
+@media(prefers-reduced-motion:reduce){.tour-card .card-visual img{transition:none}}

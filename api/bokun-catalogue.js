@@ -32,7 +32,7 @@ module.exports=async function handler(req,res){
   const product=products.find(x=>x.id===id);
   if(!product)return res.status(404).send(errorPage(lang,'404'));
   if(numeric&&existing===undefined&&legacy[id])return res.redirect(301,require('../lib/bokun-catalogue').route(id,lang));
-  return res.status(200).send(renderTour(lang,product));
+  return res.status(200).send(renderTour(lang,product,undefined,products));
  }catch(e){
   report(e);
   res.setHeader('Cache-Control','no-store');

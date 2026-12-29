@@ -67,11 +67,13 @@ test('legal policies include readable HTML and a contact address', () => {
   }
 });
 
-test('AI summaries list the three published tours and defer live conditions to Bókun', () => {
+test('AI summaries list the published tours and defer live conditions to Bókun', () => {
   for (const filename of ['ai.txt', 'llms.txt']) {
     const copy = read(filename);
     for (const slug of Object.keys(tours)) assert.ok(copy.includes('/experiences/' + slug + '/'));
-    assert.doesNotMatch(copy, /Fátima|Évora|€75|40 reviews/);
+    assert.match(copy,/Fátima, Óbidos & Nazaré/);
+    assert.ok(copy.includes('/experiences/tour-1396533/'));
+    assert.doesNotMatch(copy, /Batalha|Évora|€75|40 reviews/);
     assert.match(copy, /Bókun is the source of truth/);
   }
 });
@@ -100,7 +102,7 @@ test('tour layout puts the booking beside details at desktop widths and avoids d
   for (const prefix of Object.values(locales)) for (const slug of Object.keys(tours)) {
     const html = read(prefix + 'experiences/' + slug + '/index.html');
     assert.equal((html.match(/<details class="credits">/g)||[]).length,1);
-    assert.match(html,/visitor\.css\?v=8/);
+    assert.match(html,/visitor\.css\?v=10/);
   }
 });
 
@@ -126,3 +128,4 @@ test('all travel guides and enquiry pages are localized, indexable and linked', 
     assert.match(read(prefix+'partners/index.html'),/mailto:aboutculturethings@gmail\.com\?subject=/);
   }
 });
+
